@@ -1,4 +1,4 @@
-/* DevJourney v0.7: integração com interpretadores reais requer rede.
+/* DevJourney v0.7: integração com interpretadores reais locais, sem CDN.
 Execução: PLAYWRIGHT_MODULE=/caminho/playwright-core CHROME_PATH=/caminho/chrome node tests-languages.cjs
 Não acessa ambiente de produção; usa servidor localhost efêmero e contexts descartáveis. */
 "use strict";
@@ -8,12 +8,13 @@ const root=__dirname,valid=new Set(["/","/index.html","/laboratorio-python-sql.h
 let passed=0;
 function check(name,value){assert.ok(value,name);passed++}
 async function test(){
- const server=http.createServer((req,res)=>{const p=new URL(req.url,"http://localhost").pathname;if(!valid.has(p)){res.writeHead(404);res.end();return}const file=path.join(root,p==="/"?"index.html":p.slice(1));res.setHeader("Content-Type",p.endsWith(".js")?"application/javascript":"text/html; charset=utf-8");res.end(fs.readFileSync(file))});
+ const server=http.createServer((req,res)=>{const p=new URL(req.url,"http://localhost").pathname;if(!valid.has(p)&&!/^\/vendor\/[a-zA-Z0-9_.-]+$/.test(p)){res.writeHead(404);res.end();return}const file=path.join(root,p==="/"?"index.html":p.slice(1));res.setHeader("Content-Type",p.endsWith(".wasm")?"application/wasm":p.endsWith(".js")?"application/javascript":p.endsWith(".json")?"application/json":p.endsWith(".zip")?"application/zip":"text/html; charset=utf-8");res.end(fs.readFileSync(file))});
  await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));const origin="http://127.0.0.1:"+server.address().port;
  const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||"/usr/bin/google-chrome",headless:true,args:["--no-sandbox"]});
  let context;
  try{
  context=await browser.newContext({viewport:{width:390,height:844}});
+ const external=[]; await context.route("**/*",route=>route.request().url().startsWith(origin+"/")?route.continue():(external.push(route.request().url()),route.abort()));
  const page=await context.newPage(),errors=[];page.on("pageerror",e=>errors.push(e.message));
  await page.goto(origin+"/");
  check("mapa inclui laboratório 0.7",await page.locator('a[href="./laboratorio-python-sql.html"]').count()===1);
@@ -49,7 +50,8 @@ async function test(){
  await page.setViewportSize({width:320,height:740});
  check("sem estouro horizontal 320",await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  check("sem pageerrors",errors.length===0);
- console.log(passed+" verificações de Python e SQL passaram");
+ check("sem solicitações externas",external.length===0);
+ console.log(passed+" verificações de Python e SQL passaram (rede externa bloqueada)");
  }finally{if(context)await context.close();await browser.close();await new Promise(resolve=>server.close(resolve))}
 }
 test().catch(err=>{console.error(err);process.exitCode=1});
