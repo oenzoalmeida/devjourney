@@ -16,7 +16,7 @@ self.onmessage=async event=>{
    task=exercises[data.id];if(!task)throw Error("Exercício desconhecido");
    if(task.lang==="python"){
     importScripts(PY_BASE+"pyodide.js");
-    engine=await loadPyodide({indexURL:PY_BASE,fullStdLib:false,stdout:()=>{},stderr:()=>{}});
+    engine=await loadPyodide({indexURL:PY_BASE,packageBaseUrl:PY_BASE,fullStdLib:false,stdout:()=>{},stderr:()=>{}});
    }else{
     importScripts(SQL_BASE+"sql-wasm.js");
     engine=await initSqlJs({locateFile:file=>SQL_BASE+file});
