@@ -31,7 +31,7 @@ Pyodide: 12.284.602 bytes. SQL: 704.945 bytes. Total sem compressão HTTP: 12,39
 ## Licenças e fonte correspondente
 
 - Pyodide: MPL-2.0, texto em `PYODIDE-LICENSE`. Código-fonte correspondente: https://github.com/pyodide/pyodide/tree/0.29.3 . Alterações futuras nos arquivos cobertos devem observar a MPL. Esta inclusão não relicencia o jogo inteiro.
-- CPython 3.13.2: PSF e avisos históricos em `CPYTHON-LICENSE`; licenças adicionais incorporadas em `CPYTHON-LICENSE-DETAILS.rst`. Fonte: https://github.com/python/cpython/tree/v3.13.2 . Patches da distribuição: https://github.com/pyodide/pyodide/tree/0.29.3/cpython/patches .
+- CPython 3.13.2: PSF e avisos históricos em `CPYTHON-LICENSE`; licenças adicionais incorporadas em `CPYTHON-LICENSE-DETAILS.rst`. Fonte: https://github.com/python/cpython/tree/v3.13.2 . Configuração e patches da distribuição: https://github.com/pyodide/pyodide/tree/0.29.3 .
 - Emscripten 4.0.9: avisos MIT/NCSA em `EMSCRIPTEN-LICENSE`; musl em `MUSL-COPYRIGHT`. Fonte: https://github.com/emscripten-core/emscripten/tree/4.0.9 .
 - libffi: MIT, `LIBFFI-LICENSE`. Revisão usada pelo build: https://github.com/libffi/libffi/tree/f08493d249d2067c8b3207ba46693dd858f95db3 .
 - hiwire: licença em `HIWIRE-LICENSE`. Fonte: https://github.com/pyodide/hiwire/tree/6a1e67280a15d929ebeceee54a6358c9c8d5f697 .
