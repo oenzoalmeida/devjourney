@@ -37,6 +37,7 @@
       }
       body {
         margin: 0;
+        overflow-wrap: anywhere;
         background: var(--bg);
         color: var(--text);
         font:
@@ -91,12 +92,19 @@
         border-bottom: 1px solid var(--edge);
       }
       .brand {
+        min-width: 0;
+        max-width: 100%;
         display: flex;
         align-items: center;
         gap: 12px;
         font-size: 24px;
         font-weight: 800;
         letter-spacing: -0.04em;
+      }
+      .brand > div,
+      .profile > div,
+      .achievement > div {
+        min-width: 0;
       }
       .brand em {
         font-style: normal;
@@ -105,8 +113,9 @@
       .symbol {
         display: grid;
         place-items: center;
-        width: 40px;
-        height: 40px;
+        flex: 0 0 2.5em;
+        width: 2.5em;
+        height: 2.5em;
         background: var(--mint);
         color: #201710;
         border-radius: 8px;
@@ -394,6 +403,7 @@
       }
       .mission-foot {
         display: flex;
+        flex-wrap: wrap;
         align-items: flex-end;
         justify-content: space-between;
         gap: 12px;
@@ -428,6 +438,7 @@
         font-size: 12px !important;
       }
       .panel {
+        min-width: 0;
         padding: 22px;
         border: 1px solid var(--edge);
         border-radius: 9px;
@@ -490,7 +501,7 @@
       }
       .stats {
         display: grid;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 10px;
         margin: 20px 0 16px;
       }
@@ -999,7 +1010,7 @@
         }
         .mission-grid,
         .side {
-          grid-template-columns: 1fr;
+          grid-template-columns: minmax(0, 1fr);
         }
         .heading {
           margin-top: 26px;
