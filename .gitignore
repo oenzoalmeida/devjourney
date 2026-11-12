@@ -6,3 +6,17 @@ dist/
 .env
 .env.*
 !.env.example
+
+# Runtime files are expanded locally from the checksum-pinned bundle.
+vendor/*.js
+vendor/*.wasm
+vendor/python_stdlib.zip
+vendor/pyodide-lock.json
+vendor/manifest.json
+vendor/*-LICENSE*
+vendor/*-COPYRIGHT
+vendor/SQLJS-AUTHORS
+test-evidence/
+audit-evidence/
+selfhost-evidence/
+__pycache__/
