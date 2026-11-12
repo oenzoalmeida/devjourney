@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101319"><title>DevJourney 0.7 | Python e SQL</title>
+<style>
+:root{color-scheme:dark;--bg:#101319;--card:#1c2430;--line:#4c5c6f;--txt:#f5f2eb;--muted:#bac4d1;--accent:#ffb478}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.55 system-ui,Segoe UI,Arial,sans-serif}
+main{max-width:1120px;margin:auto;padding:24px 18px 70px}header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-bottom:1px solid var(--line);padding-bottom:17px}
+header b{font-size:23px}a{color:#b5cff7}h1{font-size:clamp(29px,5vw,48px);line-height:1.2;margin-bottom:12px}h1 span{color:var(--accent)}
+p{color:var(--muted)}.eyebrow{font-size:12px;letter-spacing:.1em;font-weight:800;color:var(--accent);margin-top:32px}
+.grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px;margin-top:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:22px;min-width:0}
+h2{margin-top:0}label{display:block;font-weight:700;margin-bottom:8px}select,textarea{width:100%;background:#0b1119;color:var(--txt);border:1px solid #8292a3;border-radius:9px;padding:12px;font:15px/1.5 ui-monospace,Consolas,monospace}
+select{min-height:44px}textarea{height:310px;resize:vertical;border:none;border-radius:0;outline:none;padding:13px 15px;tab-size:2}
+.editor{display:grid;grid-template-columns:42px minmax(0,1fr);border:1px solid #8190a0;border-radius:10px;overflow:hidden;background:#0b1119}
+#gutter{margin:0;min-height:310px;overflow:hidden;padding:13px 6px;text-align:right;color:#8996a8;font:15px/1.5 ui-monospace,Consolas,monospace;border-right:1px solid var(--line);user-select:none;white-space:pre}
+button{min-height:44px;font:700 15px system-ui;background:var(--accent);color:#15181d;border:1px solid var(--accent);border-radius:9px;padding:10px 15px;cursor:pointer}
+button.secondary{background:transparent;color:var(--txt);border-color:#93a0b0}button:disabled{opacity:.55;cursor:not-allowed}
+:focus-visible{outline:3px solid #ffe1a3;outline-offset:3px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+pre,#feedback{white-space:pre-wrap;overflow-wrap:anywhere;background:#0b1119;border:1px solid var(--line);border-radius:9px;padding:13px;font:14px/1.6 ui-monospace,Consolas,monospace}
+#feedback{min-height:88px}#feedback.good{color:#afe3c5}#feedback.bad{color:#ffb4bc}.small{font-size:13px}.status{font-weight:700;color:var(--accent)}summary{cursor:pointer}details{margin:14px 0}
+@media(max-width:750px){.grid{grid-template-columns:1fr}.card{padding:16px}main{padding:18px 14px 55px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style></head><body><main><header><b>DevJourney / Laboratórios</b><a href="./index.html">← Voltar ao mapa</a></header>
+<div class="eyebrow">Novidade · Prévia 0.7</div><h1>Resolva desafios em <span>Python e SQL.</span></h1>
+<p>Escreva código, rode testes e descubra o que precisa corrigir. Python usa Pyodide e SQL usa SQLite (sql.js), ambos executados no navegador.</p>
+<p class="small">A primeira execução requer internet para carregar os interpretadores de uma CDN. Não há cadastro, servidor de execução ou custos de API. O código não é enviado ao DevJourney, mas os interpretadores são baixados de terceiros. O Worker não constitui um isolamento seguro para código malicioso. Não cole programas desconhecidos.</p>
+<div class="grid"><section class="card"><h2>Enunciado</h2><label for="task">Escolha o desafio</label><select id="task"></select>
+<p id="story"></p><h3>Objetivo</h3><p id="goal"></p><h3>Exemplo de resultado</h3><pre id="example"></pre><details><summary>Mostrar dica</summary><p id="hint"></p></details><p id="progress" class="status" role="status"></p></section>
+<section class="card"><h2>Editor de código</h2><label for="code">Sua solução</label>
+<div class="editor"><pre id="gutter" aria-hidden="true">1</pre><textarea id="code" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-describedby="editor-help"></textarea></div>
+<p id="editor-help" class="small">Use Tab para indentar. Ctrl+Enter (ou Cmd+Enter) executa os testes. O editor salva rascunhos localmente.</p>
+<div class="actions"><button id="run">Executar testes</button><button id="restore" class="secondary">Restaurar exemplo</button></div>
+<h3>Resultado</h3><div id="feedback" role="status" aria-live="polite">Selecione um exercício e execute sua solução.</div></section></div>
+</main><script>
+"use strict";
+const tasks=[
+{id:"py1",label:"Python 01 · Desconto",story:"Uma loja precisa calcular descontos corretamente.",goal:"Defina calcular_desconto(preco, percentual), retornando o preço final. Use a fórmula preco * (1 - percentual / 100).",example:"calcular_desconto(100,10) → 90",hint:"A função deve usar return e os dois parâmetros.",start:"def calcular_desconto(preco, percentual):\n    # Calcule o preço com desconto\n    return 0"},
+{id:"py2",label:"Python 02 · Contar pares",story:"Um sistema precisa contar números pares em uma lista.",goal:"Defina contar_pares(numeros), retornando a quantidade de números divisíveis por dois.",example:"contar_pares([1,2,3,4]) → 2",hint:"Use um laço for e o resto da divisão (% 2 == 0).",start:"def contar_pares(numeros):\n    # Conte somente números pares\n    return 0"},
+{id:"sql1",label:"SQL 01 · Pedidos grandes",story:"Consulte a tabela pedidos(id, cliente, total), contendo quatro pedidos.",goal:"Retorne somente as colunas cliente e total para pedidos com total >= 100, ordenando por total crescente.",example:"Ana | 120\nDuda | 100\nCaio | 220\n(Dica: confira a ordem exigida pelo enunciado)",hint:"Use SELECT cliente, total FROM pedidos WHERE total >= 100 ORDER BY total ASC.",start:"SELECT cliente, total\nFROM pedidos\nWHERE total >= 100\nORDER BY total ASC;"},
+{id:"sql2",label:"SQL 02 · Sem estoque",story:"Consulte produtos(id, nome, estoque), com quatro produtos cadastrados.",goal:"Retorne a coluna nome dos produtos com estoque zero em ordem alfabética.",example:"Feijao\nLeite",hint:"Use WHERE estoque = 0 e ORDER BY nome ASC.",start:"SELECT nome\nFROM produtos\nWHERE estoque = 0\nORDER BY nome ASC;"}
+];
+const $=id=>document.getElementById(id),KEY="devjourney.languages.v1";let done=[],worker=null,timeout=null,request=0;
+try{const d=JSON.parse(localStorage.getItem(KEY)||"[]");if(Array.isArray(d))done=[...new Set(d.filter(x=>tasks.some(t=>t.id===x)))];}catch{}
+tasks.forEach((t,i)=>{const o=document.createElement("option");o.value=i;o.textContent=t.label;$("task").append(o)});
+function stop(){if(timeout)clearTimeout(timeout);timeout=null;if(worker)worker.terminate();worker=null;$("run").disabled=false}
+function marks(){let n=Math.max(1,$("code").value.split("\n").length);$("gutter").textContent=Array.from({length:n},(_,i)=>i+1).join("\n")}
+function progress(){const t=tasks[+$("task").value];$("progress").textContent=done.length+" de 4 aprovados"+(done.includes(t.id)?" · este desafio já foi concluído":"")}
+function load(){stop();const t=tasks[+$("task").value];$("story").textContent=t.story;$("goal").textContent=t.goal;$("example").textContent=t.example;$("hint").textContent=t.hint;let saved=null;try{saved=localStorage.getItem(KEY+".draft."+t.id)}catch{}$("code").value=saved===null?t.start:saved;marks();progress();$("feedback").textContent="Execute os testes para conferir sua solução.";$("feedback").className=""}
+$("task").addEventListener("change",load);$("code").addEventListener("scroll",()=>{$("gutter").scrollTop=$("code").scrollTop});
+$("code").addEventListener("input",()=>{marks();const t=tasks[+$("task").value];try{localStorage.setItem(KEY+".draft."+t.id,$("code").value)}catch{}});
+$("code").addEventListener("keydown",e=>{if(e.key==="Tab"){e.preventDefault();const x=$("code"),a=x.selectionStart,b=x.selectionEnd;x.setRangeText("  ",a,b,"end");x.dispatchEvent(new Event("input"))}if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();run()}});
+$("restore").onclick=()=>{stop();const t=tasks[+$("task").value];$("code").value=t.start;try{localStorage.removeItem(KEY+".draft."+t.id)}catch{}marks();$("feedback").textContent="Exemplo restaurado; conquistas mantidas."};
+function run(){
+stop();const t=tasks[+$("task").value],code=$("code").value;
+if(code.length>12000){$("feedback").textContent="Limite de 12 mil caracteres.";$("feedback").className="bad";return}
+$("run").disabled=true;$("feedback").className="";$("feedback").textContent="Carregando interpretador… (requer internet na primeira execução)";
+const id=++request;
+try{worker=new Worker("./lab-runtime.js");}catch(err){$("feedback").textContent="Não foi possível abrir o Worker: "+err.message;stop();return}
+const w=worker;
+function fail(message){if(w!==worker||request!==id)return;$("feedback").textContent=message;$("feedback").className="bad";stop()}
+w.onmessage=e=>{
+if(w!==worker||request!==id)return;const r=e.data;
+if(r.type==="ready"){$("feedback").textContent="Interpretador pronto. Executando testes…";if(timeout)clearTimeout(timeout);timeout=setTimeout(()=>fail("Tempo de execução excedido. Revise loops infinitos."),3000);w.postMessage({type:"run",code});return}
+if(r.type==="failure"){fail("Erro: "+r.message);return}
+if(r.type==="result"){const approved=r.passed===r.total&&r.issues.length===0;$("feedback").textContent=r.passed+"/"+r.total+" testes aprovados."+ (r.issues.length?"\n"+r.issues.join("\n"):"\nParabéns, solução aprovada!");$("feedback").className=approved?"good":"bad";if(approved&&!done.includes(t.id)){done.push(t.id);try{localStorage.setItem(KEY,JSON.stringify(done))}catch{$("feedback").textContent+="\nAviso: progresso não pôde ser salvo."}}progress();stop()}
+};
+w.onerror=e=>{fail("Falha no interpretador. Verifique a conexão ou o console do navegador.")};
+timeout=setTimeout(()=>fail("Não foi possível carregar o interpretador em 45 segundos. Verifique a conexão."),45000);
+w.postMessage({type:"init",id:t.id});
+}
+$("run").onclick=run;$("task").value="0";load();
+</script></body></html>
