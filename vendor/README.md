@@ -39,6 +39,12 @@ Pyodide: 12.284.602 bytes. SQL: 704.945 bytes. Total sem compressão HTTP: 12,39
 
 Preservar esses avisos e a indicação de fonte em qualquer distribuição. Esta conferência técnica não substitui avaliação jurídica de uma publicação comercial.
 
+## Preparar a distribuição estática
+
+Os binários e avisos são versionados no arquivo `*devjourney-runtimes.zip` nesta pasta, com SHA-256 fixado em `prepare_vendor.py`. Rode `python3 prepare_vendor.py` na raiz para extrair e verificar os arquivos, sem conexão com a internet. No Windows use `py prepare_vendor.py`. O servidor `preview.py` faz isso automaticamente. A prévia distribuída já traz os arquivos expandidos e o arquivo compactado.
+
+Para hospedagem estática futura, publique somente depois do preparo e mantenha o diretório `vendor/` expandido. Um servidor estritamente estático não extrai ZIP por conta própria. Essa etapa é de preparo local, não uma dependência operacional nem um backend.
+
 ## Hospedagem estática e segurança
 
 Servir os arquivos com HTTP(S), MIME `.wasm` como `application/wasm`, JS como JavaScript, ZIP como ZIP e JSON como JSON. Manter nomes e caminhos relativos. Não há necessidade de backend. Não usar `file://`. Upstream: https://pyodide.org/en/0.29.3/usage/downloading-and-deploying.html .
