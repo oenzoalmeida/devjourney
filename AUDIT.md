@@ -117,3 +117,8 @@ Nenhuma dependência adicionada à aplicação. Ferramentas locais de validaçã
 ## Entrega e preservação
 
 Arquivos: `index.html` modificado; `tests.cjs` e `AUDIT.md` adicionados. README e .gitignore originais preservados. `main`, release e tag v0.5 preservadas. Commits e link de PR aparecem no relatório consolidado e na própria comparação do GitHub. Não foi feito merge.
+
+
+## Auditoria independente adicional
+
+A segunda rodada está em [AUDIT-FINAL.md](AUDIT-FINAL.md), com reprodução das 93 verificações, 42 extras, Lighthouse, fontes adicionais e limites. A proposta de CI está em [CI-PROPOSAL.md](CI-PROPOSAL.md), sem ativação. O texto acima é o registro da primeira rodada, não deve ser lido como resultado novo.
