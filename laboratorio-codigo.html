@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DevJourney · Laboratório de código</title>
+<style>
+:root{color-scheme:dark;--bg:#101319;--card:#1c2430;--line:#394453;--text:#f5f2eb;--muted:#bac4d1;--accent:#ffb478}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:24px 18px 65px}header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-bottom:1px solid var(--line);padding-bottom:18px}header strong{font-size:24px}a{color:#b5cff7}h1{font-size:clamp(30px,5vw,46px);line-height:1.2}h1 span{color:var(--accent)}p{color:var(--muted)}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;margin-top:24px}.panel{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:20px;min-width:0}label{display:block;margin-bottom:8px;font-weight:700}textarea,select{width:100%;background:#0b1119;color:#fff;border:1px solid #8190a0;border-radius:10px;font:15px/1.65 ui-monospace,Consolas,monospace;padding:12px}textarea{min-height:300px;resize:vertical}select{min-height:44px}button{min-height:44px;border:1px solid var(--accent);background:var(--accent);color:#121820;font:700 15px system-ui;padding:10px 16px;border-radius:9px;cursor:pointer}button.secondary{background:transparent;color:#fff;border-color:#a7b2bc}button:disabled{opacity:.6;cursor:default}button:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #ffe1a3;outline-offset:3px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}pre,#output{overflow-wrap:anywhere;white-space:pre-wrap;background:#0b1119;border:1px solid var(--line);border-radius:10px;padding:12px}.small{font-size:13px}.ok{color:#afe3c5}.bad{color:#ffb4bc}details{margin-top:18px}summary{cursor:pointer}#progress{font-weight:700;color:var(--accent)}@media(max-width:740px){.grid{grid-template-columns:minmax(0,1fr)}.panel{padding:15px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style></head><body><main><header><strong>DevJourney / Código</strong><a href="./index.html">← Voltar ao mapa</a></header>
+<h1>Aprenda escrevendo <span>código de verdade.</span></h1><p>Laboratório experimental de JavaScript. Edite a função, execute testes e descubra o que precisa corrigir. A execução acontece no navegador, sem enviar seu código a servidores.</p><p class="small">Esta prévia não altera os 650 XP da jornada principal. Ela não oferece execução de Python ou SQL. Não cole código desconhecido.</p>
+<div class="grid"><section class="panel"><h2>Seu desafio</h2><label for="task">Selecione um problema</label><select id="task"></select><p id="story"></p><h3>Objetivo</h3><p id="goal"></p><h3>Exemplo</h3><pre id="example"></pre><details><summary>Mostrar dica</summary><p id="hint"></p></details><p id="progress" role="status"></p></section>
+<section class="panel"><h2>Editor JavaScript</h2><label for="code">Escreva sua função</label><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea><div class="actions"><button id="run">Executar testes</button><button id="restore" class="secondary">Restaurar código inicial</button></div><h3>Resultado dos testes</h3><pre id="output" role="status" aria-live="polite">Nenhum teste executado.</pre></section></div>
+</main><script>
+"use strict";
+const tasks=[
+{id:"estoque",name:"01 · Validar estoque",story:"Uma loja aprova pedidos mesmo sem estoque disponível.",goal:"Escreva aprovarPedido(quantidade, estoque). Retorne 'APROVADO' somente quando quantidade e estoque forem números inteiros, quantidade > 0 e quantidade <= estoque. Caso contrário, 'REJEITADO'.",example:"aprovarPedido(2,5) → APROVADO\naprovarPedido(8,3) → REJEITADO",hint:"Use Number.isInteger() e operadores && e <=.",start:"function aprovarPedido(quantidade, estoque) {\n  // Escreva sua solução\n  return 'REJEITADO';\n}",fn:"aprovarPedido",cases:[[[2,5],"APROVADO"],[[8,3],"REJEITADO"],[[1,1],"APROVADO"],[[0,5],"REJEITADO"],[[-1,5],"REJEITADO"],[[1.5,3],"REJEITADO"],[[2,-1],"REJEITADO"]]},
+{id:"frete",name:"02 · Calcular frete",story:"A loja oferece frete grátis para compras de R$ 100 ou mais.",goal:"Escreva calcularFrete(valor). Para número finito >= 0, retorne 0 se >= 100, senão 15. Para outros valores retorne -1.",example:"calcularFrete(100) → 0\ncalcularFrete(45) → 15",hint:"Valide typeof valor, Number.isFinite(valor) e valor >= 0.",start:"function calcularFrete(valor) {\n  // Implemente a regra\n  return -1;\n}",fn:"calcularFrete",cases:[[[100],0],[[99],15],[[0],15],[[150],0],[[101],0],[[ -1],-1],[["100"],-1],[[null],-1]]},
+{id:"ativos",name:"03 · Contar usuários ativos",story:"Um painel precisa mostrar a quantidade de usuários ativos.",goal:"Escreva contarAtivos(usuarios). Conte somente objetos não nulos cuja propriedade ativo seja exatamente true. Se a entrada não for array, retorne 0.",example:"contarAtivos([{ativo:true},{ativo:false}]) → 1",hint:"Use Array.isArray(), for...of e item.ativo === true.",start:"function contarAtivos(usuarios) {\n  // Conte somente usuários válidos\n  return 0;\n}",fn:"contarAtivos",cases:[[[[{ativo:true},{ativo:false}]],1],[[[{ativo:true},{ativo:true}]],2],[[[]],0],[[null],0],[[[{ativo:1},{ativo:true}]],1],[[[null,{ativo:true},false]],1],[[{}],0]]}
+];
+const el=id=>document.getElementById(id),key="devjourney.code.v1";let done=[];let active=null;let timer=null;
+try{const d=JSON.parse(localStorage.getItem(key)||"[]");if(Array.isArray(d))done=d.filter(x=>typeof x==="string"&&tasks.some(t=>t.id===x))}catch{}
+tasks.forEach((t,i)=>{let o=document.createElement("option");o.value=i;o.textContent=t.name;el("task").append(o)});
+function stop(){if(timer)clearTimeout(timer);if(active)active.terminate();active=null;timer=null;el("run").disabled=false}
+function progress(){const t=tasks[+el("task").value];el("progress").textContent=new Set(done).size+" de 3 concluídos"+(done.includes(t.id)?" · exercício aprovado":"")}
+function refresh(){stop();const t=tasks[+el("task").value];el("story").textContent=t.story;el("goal").textContent=t.goal;el("example").textContent=t.example;el("hint").textContent=t.hint;let v=null;try{v=localStorage.getItem(key+".draft."+t.id)}catch{}el("code").value=v===null?t.start:v;el("output").textContent="Nenhum teste executado.";el("output").className="";progress()}
+el("task").onchange=refresh;el("code").oninput=()=>{const t=tasks[+el("task").value];try{localStorage.setItem(key+".draft."+t.id,el("code").value)}catch{}};
+el("restore").onclick=()=>{stop();const t=tasks[+el("task").value];el("code").value=t.start;try{localStorage.removeItem(key+".draft."+t.id)}catch{}el("output").textContent="Código inicial restaurado."};
+const workerSource=[
+'"use strict";',
+'self.onmessage = function(event) {',
+'const {code,fn,cases} = event.data;',
+'try {',
+'const f = new Function("\\u0022use strict\\u0022;\\n"+code+"\\nreturn "+fn+";")();',
+'if (typeof f !== "function") throw Error("Função não declarada: "+fn);',
+'let ok=0;const errors=[];',
+'for(let i=0;i<cases.length;i++){const [args,expected]=cases[i];let value;let issue="";try{value=f(...args)}catch(e){issue=String(e.message||e)}',
+'if(!issue&&Object.is(value,expected))ok++;else errors.push("Caso "+(i+1)+": entrada "+JSON.stringify(args)+"; esperado "+JSON.stringify(expected)+"; obtido "+(issue||JSON.stringify(value)));}',
+'self.postMessage({ok,total:cases.length,errors});',
+'}catch(e){self.postMessage({error:String(e.message||e)})}',
+'}'
+].join("\n");
+el("run").onclick=()=>{
+stop();const t=tasks[+el("task").value],code=el("code").value;if(code.length>12000){el("output").textContent="Código muito longo (limite 12 mil caracteres).";return}
+el("run").disabled=true;el("output").textContent="Executando...";
+let url;try{url=URL.createObjectURL(new Blob([workerSource],{type:"text/javascript"}));active=new Worker(url);URL.revokeObjectURL(url)}catch(e){el("output").textContent="Não foi possível iniciar o executor local: "+e.message;stop();return}
+const w=active;w.onmessage=ev=>{if(w!==active)return;const d=ev.data;const success=!d.error&&d.ok===d.total;el("output").textContent=d.error?"Erro: "+d.error:d.ok+" de "+d.total+" testes aprovados."+(d.errors.length?"\n\n"+d.errors.join("\n"):"\n\nMuito bem!");el("output").className=success?"ok":"bad";if(success&&!done.includes(t.id)){done.push(t.id);try{localStorage.setItem(key,JSON.stringify(done))}catch{el("output").textContent+="\nSalvamento indisponível."}}progress();stop()};
+w.onerror=()=>{if(w!==active)return;el("output").textContent="Erro de sintaxe ou execução. Revise seu código.";el("output").className="bad";stop()};
+timer=setTimeout(()=>{if(w!==active)return;el("output").textContent="Limite de 2 segundos atingido. Verifique loops infinitos.";el("output").className="bad";stop()},2000);
+w.postMessage({code,fn:t.fn,cases:t.cases});
+};
+refresh();
+</script></body></html>
