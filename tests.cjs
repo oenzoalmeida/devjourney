@@ -27,9 +27,14 @@ async function fixture(seed = {}, options = {}) {
     viewport: { width: 1440, height: 1000 },
     ...options,
   });
+  context.on("page", (page) => {
+    page.on("pageerror", (e) => consoleErrors.push(e.message));
+    page.on("console", (m) => {
+      if (m.type() === "error") consoleErrors.push(m.text());
+    });
+  });
+  context.on("request", (r) => requests.push(r.url()));
   const page = await context.newPage();
-  page.on("pageerror", (e) => consoleErrors.push(e.message));
-  page.on("request", (r) => requests.push(r.url()));
   await page.route("http://devjourney.test/**", (r) =>
     r.fulfill({ contentType: "text/html", body: source }),
   );
@@ -413,6 +418,10 @@ async function completeMission(page, i) {
   await mobile.context.close();
   const fileContext = await browser.newContext({ offline: true });
   const filePage = await fileContext.newPage();
+  filePage.on("pageerror", (e) => consoleErrors.push(e.message));
+  filePage.on("console", (m) => {
+    if (m.type() === "error") consoleErrors.push(m.text());
+  });
   await filePage.goto(
     "file://" +
       path.resolve(process.env.DJ_SOURCE || path.join(__dirname, "index.html")),
