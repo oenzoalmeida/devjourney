@@ -6,7 +6,7 @@ let engine=null,ready=false,task=null;
 const exercises={
  py1:{lang:"python",name:"calcular_desconto",cases:[[[100,10],90],[[50,0],50],[[200,25],150],[[80,100],0]]},
  py2:{lang:"python",name:"contar_pares",cases:[[[1,2,3,4]],2],[[[]],0],[[[2,4,6]],3],[[[1,3,5]],0]]},
- sql1:{lang:"sql",setup:"CREATE TABLE pedidos(id INTEGER, cliente TEXT, total INTEGER);INSERT INTO pedidos VALUES(1,'Ana',120),(2,'Beto',40),(3,'Caio',220),(4,'Duda',100);",columns:["cliente","total"],rows:[["Ana",120],["Duda",100],["Caio",220]]},
+ sql1:{lang:"sql",setup:"CREATE TABLE pedidos(id INTEGER, cliente TEXT, total INTEGER);INSERT INTO pedidos VALUES(1,'Ana',120),(2,'Beto',40),(3,'Caio',220),(4,'Duda',100);",columns:["cliente","total"],rows:[["Duda",100],["Ana",120],["Caio",220]]},
  sql2:{lang:"sql",setup:"CREATE TABLE produtos(id INTEGER, nome TEXT, estoque INTEGER);INSERT INTO produtos VALUES(1,'Arroz',8),(2,'Feijao',0),(3,'Macarrao',2),(4,'Leite',0);",columns:["nome"],rows:[["Feijao"],["Leite"]]}
 };
 self.onmessage=async event=>{
