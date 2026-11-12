@@ -24,7 +24,7 @@ pre,#feedback{white-space:pre-wrap;overflow-wrap:anywhere;background:#0b1119;bor
 </style></head><body><main><header><b>DevJourney / Laboratórios</b><a href="./index.html">← Voltar ao mapa</a></header>
 <div class="eyebrow">Novidade · Prévia 0.7</div><h1>Resolva desafios em <span>Python e SQL.</span></h1>
 <p>Escreva código, rode testes e descubra o que precisa corrigir. Python usa Pyodide e SQL usa SQLite (sql.js), ambos executados no navegador.</p>
-<p class="small">A primeira execução requer internet para carregar os interpretadores de uma CDN. Não há cadastro, servidor de execução ou custos de API. O código não é enviado ao DevJourney, mas os interpretadores são baixados de terceiros. O Worker não constitui um isolamento seguro para código malicioso. Não cole programas desconhecidos.</p>
+<p class="small">Interpretadores incluídos no projeto: Python baixa cerca de 12,3 MB e SQL 0,7 MB deste mesmo site, sob demanda. Não usa CDN externo, cadastro ou servidor de execução. O código roda localmente. O Worker não é uma sandbox de segurança: não cole programas desconhecidos nem dados sensíveis. Não há limite rígido de memória. Use esta prévia em origem dedicada, sem contas ou segredos.</p>
 <div class="grid"><section class="card"><h2>Enunciado</h2><label for="task">Escolha o desafio</label><select id="task"></select>
 <p id="story"></p><h3>Objetivo</h3><p id="goal"></p><h3>Exemplo de resultado</h3><pre id="example"></pre><details><summary>Mostrar dica</summary><p id="hint"></p></details><p id="progress" class="status" role="status"></p></section>
 <section class="card"><h2>Editor de código</h2><label for="code">Sua solução</label>
@@ -54,7 +54,7 @@ $("restore").onclick=()=>{stop();const t=tasks[+$("task").value];$("code").value
 function run(){
 stop();const t=tasks[+$("task").value],code=$("code").value;
 if(code.length>12000){$("feedback").textContent="Limite de 12 mil caracteres.";$("feedback").className="bad";return}
-$("run").disabled=true;$("feedback").className="";$("feedback").textContent="Carregando interpretador… (requer internet na primeira execução)";
+$("run").disabled=true;$("feedback").className="";$("feedback").textContent="Carregando interpretador local…";
 const id=++request;
 try{worker=new Worker("./lab-runtime.js");}catch(err){$("feedback").textContent="Não foi possível abrir o Worker: "+err.message;stop();return}
 const w=worker;
@@ -65,8 +65,8 @@ if(r.type==="ready"){$("feedback").textContent="Interpretador pronto. Executando
 if(r.type==="failure"){fail("Erro: "+r.message);return}
 if(r.type==="result"){const approved=r.passed===r.total&&r.issues.length===0;$("feedback").textContent=r.passed+"/"+r.total+" testes aprovados."+ (r.issues.length?"\n"+r.issues.join("\n"):"\nParabéns, solução aprovada!");$("feedback").className=approved?"good":"bad";if(approved&&!done.includes(t.id)){done.push(t.id);try{localStorage.setItem(KEY,JSON.stringify(done))}catch{$("feedback").textContent+="\nAviso: progresso não pôde ser salvo."}}progress();stop()}
 };
-w.onerror=e=>{fail("Falha no interpretador. Verifique a conexão ou o console do navegador.")};
-timeout=setTimeout(()=>fail("Não foi possível carregar o interpretador em 45 segundos. Verifique a conexão."),45000);
+w.onerror=e=>{fail("Falha no interpretador. Confira os arquivos locais e o console do navegador.")};
+timeout=setTimeout(()=>fail("Não foi possível carregar o interpretador local em 45 segundos. Confira o servidor e os arquivos vendor/."),45000);
 w.postMessage({type:"init",id:t.id});
 }
 $("run").onclick=run;$("task").value="0";load();
