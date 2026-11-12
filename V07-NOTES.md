@@ -33,3 +33,7 @@ PLAYWRIGHT_MODULE=/caminho/playwright-core CHROME_PATH=/caminho/google-chrome no
 5. Verificação de origem/segurança de dependências antes de publicar. Firefox e Safari/iOS se disponíveis.
 
 **Situação:** implementação enviada para revisão; os testes `tests-languages.cjs` e regressões **ainda não foram executados nesta sessão**. Sem merge, deploy ou alteração de visibilidade. A aprovação exige resultados verificáveis.
+
+## Verificação estática desta entrega
+
+Validação de sintaxe JavaScript executada para os scripts embutidos em `index.html`, `laboratorio-python-sql.html`, `lab-runtime.js` e `tests-languages.cjs`: **quatro verificações sem erro sintático**. Uma falha inicial na montagem dos casos da segunda missão Python foi corrigida antes desta validação. Isso não substitui executar Pyodide/sql.js em Chrome com rede; o teste end-to-end permanece pendente.
