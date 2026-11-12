@@ -1,3 +1,9 @@
+# Atualização self-host em 12/11/2026
+
+A dependência operacional do CDN foi retirada. Use `COMECE-AQUI.md`, `SELFHOST-REPORT.md` e `vendor/README.md` como estado atual. O histórico abaixo descreve a proposta inicial via CDN, superada nesta branch; não é instrução de publicação.
+
+---
+
 # DevJourney 0.7 — prévia Python e SQL
 
 ## Implementado
