@@ -1,7 +1,7 @@
 /* DevJourney v0.7: worker descartável de execução educativa. NÃO é sandbox segura. */
 "use strict";
-const PY_BASE="https://cdn.jsdelivr.net/pyodide/v0.29.3/full/";
-const SQL_BASE="https://cdn.jsdelivr.net/npm/sql.js@1.14.2/dist/";
+const PY_BASE=new URL("./vendor/",self.location.href).href;
+const SQL_BASE=PY_BASE;
 let engine=null,ready=false,task=null;
 const exercises={
  py1:{lang:"python",name:"calcular_desconto",cases:[[[100,10],90],[[50,0],50],[[200,25],150],[[80,100],0]]},
@@ -16,13 +16,13 @@ self.onmessage=async event=>{
    task=exercises[data.id];if(!task)throw Error("Exercício desconhecido");
    if(task.lang==="python"){
     importScripts(PY_BASE+"pyodide.js");
-    engine=await loadPyodide({indexURL:PY_BASE});
+    engine=await loadPyodide({indexURL:PY_BASE,fullStdLib:false,stdout:()=>{},stderr:()=>{}});
    }else{
     importScripts(SQL_BASE+"sql-wasm.js");
     engine=await initSqlJs({locateFile:file=>SQL_BASE+file});
    }
    ready=true;self.postMessage({type:"ready"});
-  }catch(e){self.postMessage({type:"failure",message:"Não foi possível carregar o interpretador. Verifique a conexão: "+String(e.message||e)})}
+  }catch(e){self.postMessage({type:"failure",message:"Não foi possível carregar o interpretador local. Confira os arquivos vendor/ e use HTTP(S): "+String(e.message||e)})}
   return;
  }
  if(data.type!=="run"||!ready)return;
