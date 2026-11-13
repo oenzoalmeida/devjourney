@@ -40,6 +40,6 @@ O servidor da prévia aplica CSP ao documento e ao Worker, limitando rede à pr�
 
 Instruções curtas em `COMECE-AQUI.md`. Extraia o pacote e execute `py preview.py` no Windows ou `python3 preview.py` no macOS/Linux. Não funciona por `file://`. Requer Python 3 instalado, sem pacotes adicionais. O progresso local fica separado de qualquer versão hospedada.
 
-Pendência de texto: o cartão do mapa ainda diz que o primeiro download requer internet. Essa legenda é da proposta anterior e está desatualizada para a prévia local. O laboratório e estas instruções já descrevem corretamente a operação sem CDN. A legenda não muda a execução.
+Pendência de texto resolvida em 13/11/2026: o cartão do mapa agora informa "Interpretadores incluídos no projeto, sem CDN externo.", alinhado ao laboratório e a estas instruções. A prévia local roda sem internet após extraída; a versão hospedada baixa os interpretadores do próprio site, sem CDN externo.
 
 O PR permanece rascunho. A decisão seguinte é revisar a prévia. Merge e publicação continuam dependentes de aprovação separada.
