@@ -43,7 +43,7 @@ self.onmessage=async event=>{
    }
    if(typeof fn.destroy==="function")fn.destroy();
   }else{
-   if(!/^\s*select\s/i.test(code)||code.trim().replace(/;\s*$/,"").includes(";"))throw Error("Nesta etapa use uma única consulta SELECT.");
+   const scan=code.replace(/'([^']|'')*'/g,"''").replace(/"([^"]|"")*"/g,'""');if(!/^\s*select\s/i.test(code)||scan.trim().replace(/;\s*$/,"").includes(";"))throw Error("Nesta etapa use uma única consulta SELECT.");
    const db=new engine.Database();
    try{
     db.run(task.setup);
