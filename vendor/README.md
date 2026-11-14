@@ -21,7 +21,7 @@ Pyodide: 12.284.602 bytes. SQL: 704.945 bytes. Total sem compressão HTTP: 12,39
 
 - Pyodide 0.29.3: https://github.com/pyodide/pyodide/releases/tag/0.29.3
 - Núcleo: https://github.com/pyodide/pyodide/releases/download/0.29.3/pyodide-core-0.29.3.tar.bz2
-- SHA-256 do arquivo baixado: `a83b764fe1a0ab6a2d76dba035fbef7284e06dac945a958be2d6447eced592f5a`
+- SHA-256 do arquivo baixado: `83b764fe1a0ab6a2d76dba035fbef7284e06dac945a958be2d6447eced592f5a`
 - sql.js 1.14.2: https://github.com/sql-js/sql.js/tree/v1.14.2
 - Pacote: https://registry.npmjs.org/sql.js/-/sql.js-1.14.2.tgz
 - SHA-256 do pacote: `9d491337e1850df39362be640c23f9751bf0fbd33fc232c2a580bb87b70d62fd`
