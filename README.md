@@ -29,7 +29,7 @@ Abra `index.html` em um navegador moderno. Não é necessário instalar dependê
 ## Próximos passos
 
 - Revisão funcional e de acessibilidade em navegador
-- Melhorias de UX e animações apoiadas por skills de desenvolvimento
+- Melhorias de usabilidade e das animações
 - Evolução dos desafios para ambientes de execução isolados e seguros
 
 ## Privacidade
