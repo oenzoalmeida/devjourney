@@ -1,0 +1,34 @@
+# Testes do DevJourney. Sem secrets, sem deploy, somente leitura do repositorio.
+# Runtimes (Pyodide 0.29.3, sql.js 1.14.2) vem dos tarballs oficiais e sao verificados por SHA-256.
+name: testes
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: ['feature/**']
+permissions:
+  contents: read
+concurrency:
+  group: testes-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Runtimes fixados com SHA-256
+        run: python3 ci_fetch_runtimes.py
+      - name: Playwright Core (somente ferramenta de teste, sem scripts de instalacao)
+        run: npm install --prefix "$RUNNER_TEMP/pw" playwright-core@1.65.1 --ignore-scripts --no-audit --no-fund
+      - name: Suites
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/pw/node_modules/playwright-core
+          CHROME_PATH: /usr/bin/google-chrome
+        run: |
+          node tests-languages.cjs
+          node tests.cjs
+          node tests-code.cjs
+          node audit-tests.cjs
