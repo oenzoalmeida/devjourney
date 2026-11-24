@@ -32,3 +32,33 @@ jobs:
           node tests.cjs
           node tests-code.cjs
           node audit-tests.cjs
+  webkit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Runtimes fixados com SHA-256
+        run: python3 ci_fetch_runtimes.py
+      - name: Playwright Core e WebKit (motor automatizado, NAO e Safari real)
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pw" playwright-core@1.65.1 --ignore-scripts --no-audit --no-fund
+          node "$RUNNER_TEMP/pw/node_modules/playwright-core/cli.js" install --with-deps webkit
+      - name: Suites em WebKit (audit-tests usa CDP e so roda em Chromium)
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/pw/node_modules/playwright-core
+        run: |
+          for t in tests-languages tests-code; do
+            sed -E 's/\{ ?chromium ?\}/{webkit:chromium}/; s/chromium\.launch\(\{executablePath:[^,]*,headless:true,args:\[[^]]*\]\}\)/chromium.launch({headless:true})/' "$t.cjs" > "wk-$t.cjs"
+            grep -q 'launch({headless:true})' "wk-$t.cjs"
+            node "wk-$t.cjs"
+          done
+          python3 - <<'PY'
+          s = open('tests.cjs').read()
+          s = s.replace('const { chromium } = require(', 'const { webkit: chromium } = require(', 1)
+          s = s.replace('    executablePath: process.env.CHROME_PATH || "/usr/bin/google-chrome",\n    headless: true,\n    args: ["--no-sandbox"],', '    headless: true,')
+          assert 'webkit: chromium' in s and 'google-chrome' not in s
+          open('wk-tests.cjs', 'w').write(s)
+          PY
+          node wk-tests.cjs
