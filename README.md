@@ -1,37 +1,26 @@
 # DevJourney
 
-Jogo educativo de tecnologia em navegador, com missões e laboratório de terminal simulado.
+Jogo educativo de tecnologia em navegador, com missões, XP e laboratórios interativos.
 
-## Estado atual
+## Estado desta branch
 
-Protótipo v0.5, com cinco missões, laboratório interativo, pontuação XP e progresso local.
+Documentação da linha experimental v0.7 Python/SQL, baseada em `feature/v0.7-python-sql`. Não representa publicação nem merge na main.
 
 ## Executar
 
-Abra `index.html` em um navegador moderno. Não é necessário instalar dependências, configurar banco de dados ou criar uma conta.
-
-> O laboratório usa comandos **simulados**. Ele não executa comandos do sistema nem código Python/SQL real.
+Use `python3 preview.py` (Linux/macOS) ou `py preview.py` (Windows). O servidor local prepara os interpretadores e valida os arquivos. Não use file://. Consulte COMECE-AQUI.md e SELFHOST-REPORT.md.
 
 ## Funcionalidades
 
-- Cinco missões educativas com desafios em etapas
-- Laboratório guiado com terminal simulado
-- Progresso salvo em `localStorage` (`devjourney.v3`)
-- Layout responsivo e suporte a navegação por teclado
-- Interface sem dependências externas
+- Cinco missões tradicionais e terminal simulado.
+- Laboratórios JavaScript, Python (Pyodide 0.29.3) e SQLite (sql.js 1.14.2), com WebAssembly e Worker descartável.
+- Interpretadores locais, sem CDN externo na prévia documentada.
+- Progresso local no navegador, sem backend ou sincronização.
 
-## Limitações conhecidas
+## Segurança e limitações
 
-- Ainda não há backend, autenticação ou sincronização de progresso entre dispositivos.
-- Os exercícios de código não executam Python ou SQL real.
-- Ainda é necessário realizar testes completos em navegador, incluindo acessibilidade e dispositivos móveis.
+O terminal não executa comandos do sistema. O Worker não é uma sandbox completa: não execute código hostil nem insira segredos. A prévia usa CSP; outra hospedagem exige configuração própria. Não há garantia de limite rígido de memória. Compatibilidade Safari/Firefox e desempenho móvel permanecem pendentes.
 
-## Próximos passos
+## Validação
 
-- Revisão funcional e de acessibilidade em navegador
-- Melhorias de UX e animações apoiadas por skills de desenvolvimento
-- Evolução dos desafios para ambientes de execução isolados e seguros
-
-## Privacidade
-
-O progresso do jogador fica apenas no armazenamento local do navegador. Este protótipo não envia dados a um servidor.
+SELFHOST-REPORT.md registra 228 verificações históricas em Chromium, em novembro de 2026. Esta atualização documental não reexecutou os testes nem publicou o jogo.
