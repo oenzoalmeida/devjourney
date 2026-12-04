@@ -26,6 +26,10 @@ const ROUTES = [
 ];
 let cleanup = null, firstRender = true;
 export function setCleanup(fn) { cleanup = fn; }
+const mbtn = document.getElementById("menubtn");
+function setMenu(open) { document.getElementById("nav").classList.toggle("open", open); mbtn.setAttribute("aria-expanded", String(open)); }
+mbtn.addEventListener("click", () => setMenu(mbtn.getAttribute("aria-expanded") !== "true"));
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && mbtn.getAttribute("aria-expanded") === "true") { setMenu(false); mbtn.focus(); } });
 function applySettings() {
   const st = store.state.settings; const root = document.documentElement;
   if (st.theme === "auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", st.theme);
@@ -49,6 +53,7 @@ function render() {
   clear(app);
   const route = ROUTES.find(([re]) => re.test(path));
   if (!route) { app.append(h("h1", { text: "Página não encontrada" }), h("p", {}, h("a", { href: "#/" }, "Voltar ao início"))); renderChrome(""); document.title = "Não encontrado · DevJourney"; return; }
+  setMenu(false);
   const [re, key, fn] = route; active = key;
   const m = re.exec(path); const out = fn(m);
   app.append(out.el || out); if (out && out.cleanup) cleanup = out.cleanup;

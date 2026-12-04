@@ -35,7 +35,7 @@ export default {
     quiz(T, { id: "js-ponto-flutuante", level: 3, title: "Números em ponto flutuante",
       brief: "JavaScript usa números de ponto flutuante binário (IEEE 754) para todos os números.",
       code: "console.log(0.1 + 0.2 === 0.3);", question: "O que esse código imprime?",
-      choices: ["true", "false", "undefined", "Erro de sintaxe"], answer: 1, why: "0.1 + 0.2 resulta em 0.30000000000000004, que não é igual a 0.3. Para comparar valores decimais, use uma tolerância (Math.abs(a - b) < Number.EPSILON) ou trabalhe com centavos inteiros.",
+      choices: ["true", "undefined", "Erro de sintaxe", "false"], answer: 3, why: "0.1 + 0.2 resulta em 0.30000000000000004, que não é igual a 0.3. Para comparar valores decimais, use uma tolerância (Math.abs(a - b) < Number.EPSILON) ou trabalhe com centavos inteiros.",
       hints: ["Pense em como o computador representa 0.1 em binário.", "Algumas frações decimais não têm representação exata.", "O resultado real da soma é 0.30000000000000004."] }),
   ],
 };

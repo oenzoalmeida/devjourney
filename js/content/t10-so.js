@@ -7,7 +7,7 @@ export default {
   challenges: [
     quiz(T, { id: "so-processo-thread", level: 1, title: "Processo ou thread",
       brief: "Processos e threads são unidades de execução com isolamento diferente.", question: "Qual é a diferença principal entre processo e thread?",
-      choices: ["Threads de um mesmo processo compartilham o espaço de memória; processos têm espaços separados", "Processos compartilham memória; threads não", "Não há diferença prática", "Threads só existem em sistemas antigos"], answer: 0, why: "Cada processo tem seu próprio espaço de endereçamento. Threads do mesmo processo compartilham memória, o que facilita a comunicação, mas exige cuidado com condições de corrida.",
+      choices: ["Processos compartilham o mesmo espaço de memória; threads têm espaços separados", "Não há diferença prática entre processos e threads nos sistemas atuais", "Threads de um mesmo processo compartilham o espaço de memória; processos têm espaços separados", "Threads só existem em sistemas antigos; os atuais usam só processos"], answer: 2, why: "Cada processo tem seu próprio espaço de endereçamento. Threads do mesmo processo compartilham memória, o que facilita a comunicação, mas exige cuidado com condições de corrida.",
       hints: ["Pense em isolamento: um navegador com várias abas em processos diferentes.", "Threads vivem dentro de um processo.", "O que threads do mesmo processo compartilham?"] }),
     terminal(T, { id: "so-terminal-estrutura", level: 1, title: "Montando pastas no terminal",
       brief: "No terminal simulado, a partir de ~ (/home/aluno), crie as pastas site/css e site/js (mkdir -p) e o arquivo site/index.html (touch). Depois entre na pasta site (cd).",

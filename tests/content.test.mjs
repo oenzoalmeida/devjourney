@@ -25,6 +25,11 @@ test("respostas de quiz não ficam sempre na mesma posição", () => {
   const pos = new Set(TRACKS.flatMap((t) => t.challenges).filter((c) => c.type === "quiz").map((c) => c.answer));
   assert.ok(pos.size >= 3);
 });
+test("a resposta certa do quiz não é a opção mais longa na maioria", () => {
+  const qs = TRACKS.flatMap((t) => t.challenges).filter((c) => c.type === "quiz");
+  const longest = qs.filter((c) => { const lens = c.choices.map((x) => x.length); const mine = lens[c.answer]; return lens.filter((l) => l === mine).length === 1 && mine === Math.max(...lens); });
+  assert.ok(longest.length <= Math.floor(qs.length / 3), "correta é a mais longa em: " + longest.map((c) => c.id).join(", "));
+});
 test("soluções de referência de JavaScript passam e o código inicial falha", () => {
   let n = 0;
   for (const c of catalog.byId.values()) {

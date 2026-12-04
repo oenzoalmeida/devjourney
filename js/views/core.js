@@ -7,14 +7,23 @@ export function home(ctx) {
   const el = h("div", {},
     h("section", { class: "hero" },
       h("h1", {}, "Aprenda programação e computação ", h("span", {}, "fazendo")),
-      h("p", { class: "lead" }, "DevJourney 1.0 reúne 12 trilhas, desafios com correção automática, laboratórios e visualizadores. Tudo roda no seu navegador, sem conta e sem servidor."),
+      h("p", { class: "lead" }, "12 trilhas, 60 desafios com correção automática, laboratórios e visualizadores. Tudo roda no seu navegador, sem conta e sem servidor."),
       h("div", { class: "row" },
         next ? h("a", { class: "btn", href: "#/desafio/" + next.id }, t.done ? "Continuar: " + next.title : "Começar: " + next.title) : h("a", { class: "btn", href: "#/painel" }, "Ver painel"),
         h("a", { class: "btn sec", href: "#/trilhas" }, "Mapa de trilhas"))),
+    h("div", { class: "grid g2 homemid" },
+      h("a", { class: "card hl", href: next ? "#/desafio/" + next.id : "#/painel" },
+        h("h3", {}, t.done ? "Continue de onde parou" : "Comece agora"),
+        h("p", { class: "small muted" }, next ? next.title : "Todos os desafios concluídos."),
+        h("p", { class: "small" }, h("strong", {}, `${t.done}/${t.total} desafios`), ` · Nível ${lv.level} (${lv.rank}) · ${store.xp()} XP`),
+        bar(t.total ? (t.done / t.total) * 100 : 0, "Progresso geral")),
+      h("div", { class: "card" }, h("h3", {}, "O que você encontra aqui"),
+        h("p", { class: "small muted" }, "Desafios curtos com dicas progressivas, painel com o seu ritmo, conquistas e mapa de trilhas do zero ao fluxo de trabalho profissional."))),
+    h("h2", {}, "Por que DevJourney"),
     h("div", { class: "grid g3" },
-      h("div", { class: "card" }, h("div", { class: "stat", text: `${t.done}/${t.total}` }), h("span", {}, "desafios concluídos")),
-      h("div", { class: "card" }, h("div", { class: "stat", text: `Nível ${lv.level}` }), h("span", {}, `${lv.rank} · ${store.xp()} XP`)),
-      h("div", { class: "card" }, h("h3", {}, "Execução real e simulação"), h("p", { class: "small muted" }, "JavaScript, Python e SQL rodam de verdade (Web Workers, Pyodide e SQLite em WebAssembly). Terminal, Git, redes, SO e memória são simulações didáticas, sempre marcadas."), badge(true), " ", badge(false))));
+      h("div", { class: "card" }, h("h3", {}, "Execução real"), h("p", { class: "small muted" }, "JavaScript, Python e SQL rodam de verdade no navegador (Web Workers, Pyodide e SQLite em WebAssembly), com correção automática."), badge(true)),
+      h("div", { class: "card" }, h("h3", {}, "Simulação honesta"), h("p", { class: "small muted" }, "Terminal, Git, redes, sistemas operacionais e memória são simulações didáticas, sempre identificadas. Você sabe o que é real e o que é modelo."), badge(false)),
+      h("div", { class: "card" }, h("h3", {}, "Privado e offline"), h("p", { class: "small muted" }, "O progresso fica só neste navegador e pode ser exportado. Depois do primeiro acesso, o app abre sem internet."))));
   return { el, title: "Início" };
 }
 
@@ -35,7 +44,7 @@ export function dashboard(ctx) {
     recent.length ? h("div", { class: "tablewrap" }, h("table", {}, h("thead", {}, h("tr", {}, h("th", {}, "Desafio"), h("th", {}, "Resultado"), h("th", {}, "Quando"))), h("tbody", {}, recent.map((a) => h("tr", {}, h("td", {}, ctx.catalog.byId.get(a.id)?.title || a.id), h("td", { class: a.ok ? "ok" : "bad" }, a.ok ? "Passou" : `${a.passed}/${a.total || "?"}`), h("td", {}, new Date(a.at).toLocaleString("pt-BR"))))))) : h("p", { class: "muted" }, "Nenhuma tentativa ainda."));
   return { el, title: "Painel" };
 }
-const stat = (v, l) => h("div", { class: "card" }, h("div", { class: "stat", text: String(v) }), h("span", {}, l));
+const stat = (v, l) => h("div", { class: "card tile" }, h("div", { class: "stat", text: String(v) }), h("span", {}, l));
 
 export function tracks(ctx) {
   const { store } = ctx;

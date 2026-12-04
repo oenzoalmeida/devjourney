@@ -6,7 +6,7 @@ export default {
   challenges: [
     quiz(T, { id: "est-escolha", level: 1, title: "Escolhendo a estrutura",
       brief: "Escolher a estrutura certa muda a complexidade do problema.", question: "Um sistema precisa processar tarefas na ordem em que chegaram (a mais antiga primeiro). Qual estrutura combina melhor?",
-      choices: ["Pilha (LIFO)", "Fila (FIFO)", "Árvore binária de busca", "Conjunto (Set)"], answer: 1, why: "A fila é FIFO: o primeiro a entrar é o primeiro a sair. A pilha inverteria a ordem, e Set/árvore não guardam ordem de chegada.",
+      choices: ["Fila (FIFO)", "Pilha (LIFO)", "Árvore binária de busca", "Conjunto (Set)"], answer: 0, why: "A fila é FIFO: o primeiro a entrar é o primeiro a sair. A pilha inverteria a ordem, e Set/árvore não guardam ordem de chegada.",
       hints: ["Pense numa fila de banco.", "O primeiro a chegar é atendido primeiro.", "Isso é FIFO."] }),
     js(T, { id: "est-frequencia", level: 2, title: "Contagem com tabela hash", fn: "contar",
       brief: "Escreva contar(lista): devolve um objeto em que cada chave é um elemento (string) da lista e o valor é quantas vezes ele aparece.",

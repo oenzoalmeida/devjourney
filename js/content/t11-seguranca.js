@@ -6,7 +6,7 @@ export default {
   challenges: [
     quiz(T, { id: "seg-xss", level: 1, title: "O que é XSS",
       brief: "Uma página exibe o nome digitado pelo usuário dentro do HTML sem nenhum tratamento.", question: "Qual é o risco e a defesa principal?",
-      choices: ["Cross-Site Scripting: um atacante injeta script que roda no navegador de outras pessoas; a defesa é escapar/codificar a saída (e usar CSP)", "Negação de serviço: a defesa é comprar mais servidores", "Roubo de senha por força bruta: a defesa é limitar tentativas", "Vazamento de banco: a defesa é desligar o HTTPS"], answer: 0, why: "XSS ocorre quando dados não confiáveis são interpretados como HTML/JS. Escapar a saída conforme o contexto (e uma política CSP) impede que o texto vire código.",
+      choices: ["Negação de serviço: a página fica lenta para todos; a defesa é comprar mais servidores", "Roubo de senha por força bruta; a defesa é limitar o número de tentativas de login", "Vazamento do banco de dados; a defesa é desligar o HTTPS nas páginas públicas", "Cross-Site Scripting: um atacante injeta script que roda no navegador de outras pessoas; a defesa é escapar a saída e usar CSP"], answer: 3, why: "XSS ocorre quando dados não confiáveis são interpretados como HTML/JS. Escapar a saída conforme o contexto (e uma política CSP) impede que o texto vire código.",
       hints: ["O texto digitado pode conter <script>.", "O script rodaria no navegador da vítima.", "Trate a entrada como texto, não como HTML."] }),
     js(T, { id: "seg-escape-html", level: 2, title: "Escapar HTML", fn: "escaparHtml",
       brief: "Escreva escaparHtml(texto): substitui os caracteres & < > \" ' por entidades HTML (&amp; &lt; &gt; &quot; &#39;), de modo que o texto seja exibido literalmente. Troque o & primeiro para não escapar duas vezes.",
@@ -17,7 +17,7 @@ export default {
       hints: ["Use replace com expressões regulares globais (/x/g).", "Comece pelo & (senão você escapa o & das outras entidades).", "Depois troque <, >, \" e '."] }),
     quiz(T, { id: "seg-injecao", level: 2, title: "Injeção de SQL",
       brief: "Um site monta a consulta juntando texto: \"SELECT * FROM usuarios WHERE nome = '\" + entrada + \"'\".", question: "Qual é a defesa correta contra injeção de SQL?",
-      choices: ["Esconder as mensagens de erro", "Usar consultas parametrizadas (prepared statements), sem concatenar entrada na consulta", "Trocar aspas simples por duplas", "Limitar o tamanho do campo a 10 caracteres"], answer: 1, why: "Com parâmetros, o banco recebe a consulta e os dados separados: a entrada nunca vira código SQL. As outras opções reduzem sintomas, mas não resolvem a causa.",
+      choices: ["Esconder as mensagens de erro do banco para não dar pistas ao atacante", "Trocar aspas simples por aspas duplas na montagem da consulta", "Limitar o campo a 10 caracteres, pois comandos longos não caberiam", "Usar consultas parametrizadas (prepared statements), sem concatenar a entrada na consulta"], answer: 3, why: "Com parâmetros, o banco recebe a consulta e os dados separados: a entrada nunca vira código SQL. As outras opções reduzem sintomas, mas não resolvem a causa.",
       hints: ["O problema é misturar dados e código.", "O banco pode receber consulta e valores separadamente.", "Prepared statements / consultas parametrizadas."] }),
     js(T, { id: "seg-senha-forca", level: 2, title: "Força da senha", fn: "forcaSenha",
       brief: "Escreva forcaSenha(senha): devolve 'fraca', 'media' ou 'forte'. Conte os critérios atendidos: tamanho >= 8, tem letra minúscula, tem maiúscula, tem dígito, tem símbolo (qualquer caractere que não seja letra ou dígito). 0 a 2 critérios: 'fraca'; 3 a 4: 'media'; 5: 'forte'. Senhas com menos de 8 caracteres nunca passam de 'fraca'.",
@@ -28,7 +28,7 @@ export default {
       hints: ["Senha curta (< 8) já é 'fraca'.", "O tamanho >= 8 já vale 1 critério; some os outros com expressões regulares.", "Regex úteis: /[a-z]/, /[A-Z]/, /[0-9]/, /[^A-Za-z0-9]/."] }),
     quiz(T, { id: "seg-hash", level: 3, title: "Guardando senhas",
       brief: "Um banco de dados vazou. Compare como cada sistema guardava as senhas.", question: "Qual é a forma mais adequada de armazenar senhas?",
-      choices: ["Texto puro, para poder recuperar a senha esquecida", "Criptografia reversível com uma chave guardada no mesmo servidor", "Hash lento com sal individual (bcrypt, scrypt ou Argon2)", "MD5 sem sal"], answer: 2, why: "Senhas devem ser guardadas com hash lento e sal único por usuário, para dificultar ataques de força bruta e tabelas pré-calculadas. Quem esquece a senha cria uma nova, ninguém precisa 'recuperar' a antiga.",
+      choices: ["Hash lento com sal individual (bcrypt, scrypt ou Argon2)", "Texto puro, para poder recuperar a senha esquecida pelo usuário", "Criptografia reversível com uma chave guardada no mesmo servidor", "MD5 sem sal, por ser rápido e amplamente conhecido"], answer: 0, why: "Senhas devem ser guardadas com hash lento e sal único por usuário, para dificultar ataques de força bruta e tabelas pré-calculadas. Quem esquece a senha cria uma nova, ninguém precisa 'recuperar' a antiga.",
       hints: ["Você nunca precisa saber a senha original.", "Hash é caminho de mão única.", "Hash lento + sal individual."] }),
   ],
 };

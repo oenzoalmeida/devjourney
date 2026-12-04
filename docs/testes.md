@@ -4,7 +4,7 @@ Ambiente: Linux headless, Playwright. Chromium = Google Chrome 157.0.8103.78, Fi
 
 ## Como rodar
 ```
-node --test tests/content.test.mjs                    # conteúdo e lógica pura
+node --test tests/content.test.mjs tests/achievements.test.mjs   # conteúdo, quizzes e conquistas
 BROWSER=chromium node tests/e2e.cjs                   # 60 desafios pela interface (firefox, webkit também)
 BROWSER=chromium node tests/layout-a11y.cjs           # 6 larguras x 19 rotas + acessibilidade
 BROWSER=chromium node tests/perf.cjs                  # desempenho
@@ -19,7 +19,8 @@ Variáveis: `PLAYWRIGHT_MODULE`, `CHROME_PATH`.
 ## Resultados
 | Suíte | Resultado |
 |---|---|
-| Conteúdo e lógica (node:test) | 7 de 7: estrutura dos 60 desafios, soluções JS, terminal, Git e validador de SQL |
+| Conteúdo e lógica (node:test) | 8 de 8: estrutura dos 60 desafios, soluções JS, terminal, Git, validador de SQL e equilíbrio das alternativas dos quizzes |
+| Conquistas (node:test, tests/achievements.test.mjs) | 11 de 11: as 21 conquistas validadas individualmente, com condições de contorno e casos negativos (inclui as 4 que o E2E não alcança) |
 | Propriedades dos algoritmos (node:test, `tests/algos.property.test.mjs`, semente fixa) | 5 de 5: 5 ordenações x 500 vetores (resultado ordenado e permutação), buscas linear e binária x 500, BST x 300, Dijkstra contra Bellman-Ford em 200 grafos, BFS e DFS |
 | PWA offline (`tests/offline.cjs`) | Chromium, Firefox e WebKit 6/6: service worker ativo, telas visitadas e três telas nunca abertas (viz, lab, conquistas) abrem sem rede |
 | Segurança (`tests/security.cjs`) | Chromium, Firefox e WebKit 23/23, zero requisições vazadas, com controle positivo |
@@ -58,6 +59,5 @@ Transferência total do vendor numa sessão com Python e SQL: 12,6 MB. Mediçõe
 - Isolamento de execução não foi provado só com estes testes (ver `docs/seguranca.md`).
 - Os testes de visualizadores, terminal, Git e simulações cobrem navegação e ausência de erros; a correção dos algoritmos (ordenação, busca, BST, grafos) tem testes de propriedade em `tests/algos.property.test.mjs`; a renderização dos visualizadores segue coberta só por navegação e ausência de erros.
 - Offline: o shell é pré-cacheado por inteiro; os runtimes de Python e SQL só ficam offline depois de carregados uma vez.
-- O E2E com as soluções de referência alcança 17 das 21 conquistas; as demais dependem de uso prolongado ou de ações fora do roteiro.
-- Revisão manual dos 60 desafios: no quiz, a resposta correta tende a ser a opção mais longa (não corrigido).
+- O E2E com as soluções de referência alcança 17 das 21 conquistas; as 4 restantes (3 dias de estudo, 3 simulações, 3 visualizadores e missão clássica) são validadas individualmente em tests/achievements.test.mjs.
 - CI no GitHub e cabeçalhos na Cloudflare real só são provados com uma execução real.

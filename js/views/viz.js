@@ -61,7 +61,7 @@ export function view(ctx, id) {
   const delay = () => [1600, 1100, 700, 400, 150][speed - 1];
   function show() {
     const f = fr[i]; clear(stage).append(m.draw(f, m)); note.textContent = `Passo ${i + 1} de ${fr.length}: ${f.note}`;
-    clear(cnt).append(h("span", {}, "Operações: ", h("b", {}, String(f.ops))), f.comps !== undefined ? h("span", {}, "Comparações: ", h("b", {}, String(f.comps))) : null, f.swaps !== undefined ? h("span", {}, "Trocas: ", h("b", {}, String(f.swaps))) : null);
+    clear(cnt).append(h("span", {}, "Operações: ", h("b", {}, String(f.ops))), ...(f.comps !== undefined ? [h("span", {}, "Comparações: ", h("b", {}, String(f.comps)))] : []), ...(f.swaps !== undefined ? [h("span", {}, "Trocas: ", h("b", {}, String(f.swaps)))] : []));
   }
   function pause() { clearInterval(timer); timer = null; play.textContent = i >= fr.length - 1 ? "Executar de novo" : "Continuar"; }
   function tick() { if (i < fr.length - 1) { i++; show(); } if (i >= fr.length - 1) pause(); }

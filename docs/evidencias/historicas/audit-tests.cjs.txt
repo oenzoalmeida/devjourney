@@ -48,8 +48,8 @@
   "external": [],
   "browser": "157.0.8103.78",
   "heapObservation": {
-    "before": 1765768,
-    "after": 1810940,
+    "before": 1765232,
+    "after": 1810404,
     "iterations": 20,
     "note": "isolated-session diagnostic, not proof of absence of memory leaks"
   },

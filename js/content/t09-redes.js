@@ -21,7 +21,7 @@ export default {
       hints: ["Um prefixo /24 deixa 8 bits para hosts.", "Total de endereços = 2 elevado a (32 - prefixo).", "Subtraia 2: rede e broadcast."] }),
     quiz(T, { id: "rede-tcp-udp", level: 2, title: "TCP ou UDP",
       brief: "TCP e UDP são protocolos da camada de transporte com garantias diferentes.", question: "Para uma videochamada em que um pouco de perda é aceitável, mas atraso é ruim, qual protocolo costuma ser preferido?",
-      choices: ["TCP, porque garante entrega e ordem", "UDP, porque tem menos atraso e não retransmite pacotes antigos", "DNS, porque resolve nomes", "FTP, porque transfere arquivos"], answer: 1, why: "O UDP não faz handshake nem retransmissão, então tem menos latência. Em tempo real, um pacote atrasado vale menos que seguir em frente.",
+      choices: ["TCP, porque garante a entrega e a ordem dos pacotes, mesmo com retransmissões", "DNS, porque resolve nomes de domínio antes da conexão", "FTP, porque transfere arquivos grandes com confiabilidade", "UDP, porque tem menos atraso e não retransmite pacotes antigos"], answer: 3, why: "O UDP não faz handshake nem retransmissão, então tem menos latência. Em tempo real, um pacote atrasado vale menos que seguir em frente.",
       hints: ["Retransmitir um pedaço de áudio de 2 segundos atrás ajuda?", "Menos garantias significam menos espera.", "UDP troca confiabilidade por latência."] }),
     js(T, { id: "rede-mascara", level: 3, title: "Máscara de sub-rede", fn: "mascara",
       brief: "Escreva mascara(prefixo): devolve a máscara de sub-rede em notação decimal pontuada para um prefixo CIDR de 0 a 32. Exemplo: 24 → '255.255.255.0'; 20 → '255.255.240.0'.",
