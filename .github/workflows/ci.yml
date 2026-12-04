@@ -1,0 +1,69 @@
+# CI do DevJourney 1.0. Sem secrets, sem deploy, somente leitura. Runtimes vêm do pacote versionado em vendor/ (SHA-256 conferido por prepare_vendor.py), sem baixar nada.
+# Custo: um job Linux de poucos minutos por execução (timeout 10). Navegadores extras (Firefox e WebKit) só sob demanda (workflow_dispatch).
+name: testes
+on:
+  pull_request:
+    branches: [main]
+    paths-ignore: ['docs/**', '**/*.md']
+  push:
+    branches: ['feat/**']
+    paths-ignore: ['docs/**', '**/*.md']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: testes-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Runtimes verificados por SHA-256 (sem rede)
+        run: python3 prepare_vendor.py
+      - name: Playwright Core (somente ferramenta de teste, sem scripts de instalacao)
+        run: npm install --prefix "$RUNNER_TEMP/pw" playwright-core@1.65.1 --ignore-scripts --no-audit --no-fund
+      - name: Conteúdo, propriedades dos algoritmos e build de publicação
+        run: |
+          node --test tests/content.test.mjs tests/algos.property.test.mjs
+          bash scripts/build-pages.sh
+      - name: E2E dos 60 desafios, layout, acessibilidade e offline (Chrome do runner)
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/pw/node_modules/playwright-core
+          CHROME_PATH: /usr/bin/google-chrome
+          BROWSER: chromium
+        run: |
+          node tests/e2e.cjs
+          node tests/layout-a11y.cjs
+          node tests/offline.cjs
+          DJ_ROOT=dist node tests/e2e.cjs
+      - name: Verificações históricas v0.7 (saída completa guardada)
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/pw/node_modules/playwright-core
+          CHROME_PATH: /usr/bin/google-chrome
+        run: bash tests/legacy-run.sh "$RUNNER_TEMP/historicas"
+  navegadores-extras:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 prepare_vendor.py
+      - name: Playwright Core, Firefox e WebKit (WebKit do Playwright NAO é Safari real)
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pw" playwright-core@1.65.1 --ignore-scripts --no-audit --no-fund
+          node "$RUNNER_TEMP/pw/node_modules/playwright-core/cli.js" install --with-deps firefox webkit
+      - name: E2E, layout e offline em Firefox e WebKit
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/pw/node_modules/playwright-core
+        run: |
+          for b in firefox webkit; do
+            BROWSER=$b node tests/e2e.cjs
+            BROWSER=$b node tests/layout-a11y.cjs
+            BROWSER=$b node tests/offline.cjs
+          done
