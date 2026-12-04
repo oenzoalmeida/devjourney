@@ -1,0 +1,37 @@
+import { sql } from "./_h.js";
+const T = "sql";
+const PEDIDOS = "CREATE TABLE pedidos(id INTEGER, cliente TEXT, total INTEGER);INSERT INTO pedidos VALUES(1,'Ana',120),(2,'Beto',40),(3,'Caio',220),(4,'Duda',100),(5,'Ana',60);";
+export default {
+  id: T, order: 5, name: "SQL", icon: "≡",
+  summary: "Consultas SELECT em SQLite real (WebAssembly): filtros, ordenação, agregações e junções.",
+  challenges: [
+    sql(T, { id: "sql-pedidos", level: 1, title: "Pedidos grandes", ordered: true,
+      brief: "Tabela pedidos(id, cliente, total). Liste cliente e total dos pedidos com total maior ou igual a 100, do menor para o maior total.",
+      setup: "CREATE TABLE pedidos(id INTEGER, cliente TEXT, total INTEGER);INSERT INTO pedidos VALUES(1,'Ana',120),(2,'Beto',40),(3,'Caio',220),(4,'Duda',100);",
+      columns: ["cliente", "total"], rows: [["Duda", 100], ["Ana", 120], ["Caio", 220]],
+      starter: "SELECT\nFROM pedidos;", solution: "SELECT cliente, total FROM pedidos WHERE total >= 100 ORDER BY total ASC;",
+      hints: ["Escolha as colunas depois do SELECT.", "WHERE total >= 100 filtra as linhas.", "ORDER BY total ASC ordena do menor para o maior."] }),
+    sql(T, { id: "sql-estoque", level: 1, title: "Produtos sem estoque", ordered: true,
+      brief: "Tabela produtos(id, nome, estoque). Liste o nome dos produtos com estoque zero, em ordem alfabética.",
+      setup: "CREATE TABLE produtos(id INTEGER, nome TEXT, estoque INTEGER);INSERT INTO produtos VALUES(1,'Arroz',8),(2,'Feijao',0),(3,'Macarrao',2),(4,'Leite',0);",
+      columns: ["nome"], rows: [["Feijao"], ["Leite"]],
+      starter: "SELECT\nFROM produtos;", solution: "SELECT nome FROM produtos WHERE estoque = 0 ORDER BY nome ASC;",
+      hints: ["A condição é estoque = 0.", "Selecione apenas a coluna nome.", "ORDER BY nome deixa em ordem alfabética."] }),
+    sql(T, { id: "sql-contagem", level: 2, title: "Pedidos por cliente",
+      brief: "Tabela pedidos(id, cliente, total). Mostre cada cliente com a quantidade de pedidos, usando o apelido qtd. Compare as linhas sem se preocupar com a ordem.",
+      setup: PEDIDOS, columns: ["cliente", "qtd"], rows: [["Ana", 2], ["Beto", 1], ["Caio", 1], ["Duda", 1]],
+      starter: "SELECT cliente, ... AS qtd\nFROM pedidos\n", solution: "SELECT cliente, COUNT(*) AS qtd FROM pedidos GROUP BY cliente;",
+      hints: ["COUNT(*) conta as linhas de cada grupo.", "GROUP BY cliente cria um grupo por cliente.", "Dê o nome qtd com AS."] }),
+    sql(T, { id: "sql-join", level: 2, title: "Juntar tabelas",
+      brief: "Tabelas clientes(id, nome, cidade) e compras(id, cliente_id, valor). Liste nome e valor de cada compra (JOIN pelo id do cliente), ordenado por valor decrescente.",
+      setup: "CREATE TABLE clientes(id INTEGER, nome TEXT, cidade TEXT);INSERT INTO clientes VALUES(1,'Ana','Recife'),(2,'Beto','Natal'),(3,'Caio','Recife');CREATE TABLE compras(id INTEGER, cliente_id INTEGER, valor INTEGER);INSERT INTO compras VALUES(1,1,50),(2,2,80),(3,1,20),(4,3,30);",
+      ordered: true, columns: ["nome", "valor"], rows: [["Beto", 80], ["Ana", 50], ["Caio", 30], ["Ana", 20]],
+      starter: "SELECT\nFROM compras\n", solution: "SELECT c.nome, k.valor FROM compras k JOIN clientes c ON c.id = k.cliente_id ORDER BY k.valor DESC;",
+      hints: ["JOIN liga duas tabelas por uma condição ON.", "A ligação é clientes.id = compras.cliente_id.", "ORDER BY valor DESC ordena do maior para o menor."] }),
+    sql(T, { id: "sql-having", level: 3, title: "Clientes que mais gastaram",
+      brief: "Tabela pedidos(id, cliente, total). Mostre cliente e a soma dos totais (apelido soma) apenas para clientes cuja soma seja maior que 100, ordenado por soma decrescente.",
+      setup: PEDIDOS, ordered: true, columns: ["cliente", "soma"], rows: [["Caio", 220], ["Ana", 180]],
+      starter: "SELECT cliente, ... AS soma\nFROM pedidos\n", solution: "SELECT cliente, SUM(total) AS soma FROM pedidos GROUP BY cliente HAVING SUM(total) > 100 ORDER BY soma DESC;",
+      hints: ["SUM(total) soma os valores de cada grupo.", "Filtros sobre agregações usam HAVING (WHERE roda antes do agrupamento).", "HAVING SUM(total) > 100, depois ORDER BY soma DESC."] }),
+  ],
+};
