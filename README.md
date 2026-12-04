@@ -15,7 +15,7 @@ Fundamentos, HTML e CSS, JavaScript, Python, SQL, Algoritmos, Estruturas de dado
 python3 prepare_vendor.py   # monta vendor/ (Pyodide e sql.js) a partir do pacote com SHA conferido
 node tests/serve.mjs . 8765 # abre http://127.0.0.1:8765/index.html
 ```
-Os runtimes ficam em `vendor/` e não vão para o Git. Sem eles, HTML, quizzes, terminal, Git e visualizadores funcionam; Python e SQL mostram erro amigável.
+Os runtimes vêm do pacote `vendor/4-devjourney-runtimes.zip` (versionado, SHA-256 conferido pelo prepare_vendor.py) e são expandidos localmente. Sem eles, HTML, quizzes, terminal, Git e visualizadores funcionam; Python e SQL mostram erro amigável.
 
 ## Progresso
 XP, níveis, 21 conquistas, dicas graduais, histórico de tentativas, autosave, exportar e importar JSON. O progresso das versões anteriores (v0.5 a v0.7) é migrado sem apagar os dados antigos.
@@ -26,5 +26,9 @@ XP, níveis, 21 conquistas, dicas graduais, histórico de tentativas, autosave, 
 - `docs/seguranca.md` controles e limites
 - `docs/testes.md` e `docs/testes-historicos.md` resultados reais
 - `docs/hospedagem.md` Cloudflare Pages, Vercel, Firebase
+- `docs/cloudflare-pages.md` publicação reproduzível (build, cabeçalhos, cache, rollback)
 
-A versão anterior está em `legacy/v0.7/` e na branch de preservação.
+## Testes e CI
+A CI (`.github/workflows/ci.yml`, somente leitura) roda em cada push e PR: conteúdo, propriedades, E2E dos 60 desafios, layout e acessibilidade, offline e as 228 verificações históricas. Firefox e WebKit sob demanda. Resultados em `docs/testes.md`.
+
+A versão anterior está em `legacy/v0.7/` e na branch de preservação `preserve/devjourney-v0.7-dc5b5cd`.
