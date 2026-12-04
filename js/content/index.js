@@ -1,0 +1,15 @@
+import t01 from "./t01-fundamentos.js";
+import t02 from "./t02-html-css.js";
+import t03 from "./t03-javascript.js";
+import t04 from "./t04-python.js";
+import t05 from "./t05-sql.js";
+import t06 from "./t06-algoritmos.js";
+import t07 from "./t07-estruturas.js";
+import t08 from "./t08-git.js";
+import t09 from "./t09-redes.js";
+import t10 from "./t10-so.js";
+import t11 from "./t11-seguranca.js";
+import t12 from "./t12-engenharia.js";
+import { buildCatalog } from "../store.js";
+export const TRACKS = [t01, t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t12];
+export const catalog = buildCatalog(TRACKS);

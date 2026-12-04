@@ -1,0 +1,36 @@
+import { git } from "./_h.js";
+const T = "git";
+const INIT = ["git init", "echo '# App' > README.md", "git add README.md", "git commit -m 'primeiro commit'"];
+export default {
+  id: T, order: 8, name: "Git e controle de versão", icon: "⑂",
+  summary: "Commits, ramos, merges e desfazer alterações em um Git simulado (nenhum repositório real é usado).",
+  challenges: [
+    git(T, { id: "git-primeiro-commit", level: 1, title: "Primeiro commit",
+      brief: "Crie o arquivo README.md com algum conteúdo (use echo 'texto' > README.md), inicialize o repositório (git init), prepare o arquivo (git add) e faça um commit com mensagem.",
+      setup: [], checks: [{ kind: "init" }, { kind: "commits", min: 1 }, { kind: "fileOn", branch: "main", file: "README.md" }, { kind: "clean" }],
+      solution: ["echo '# App' > README.md", "git init", "git add README.md", "git commit -m 'primeiro commit'"],
+      hints: ["Primeiro crie o arquivo com echo, depois rode git init.", "git add README.md prepara o arquivo (staging).", "git commit -m \"mensagem\" grava o commit."] }),
+    git(T, { id: "git-ramo", level: 2, title: "Trabalhando em um ramo",
+      brief: "O repositório já tem um commit. Crie o ramo feature/login e mude para ele, crie o arquivo login.txt com algum texto e faça commit nesse ramo.",
+      setup: INIT, checks: [{ kind: "branch", name: "feature/login" }, { kind: "current", name: "feature/login" }, { kind: "fileOn", branch: "feature/login", file: "login.txt" }, { kind: "fileAbsentOn", branch: "main", file: "login.txt" }, { kind: "clean" }],
+      solution: ["git switch -c feature/login", "echo 'login' > login.txt", "git add login.txt", "git commit -m 'adiciona login'"],
+      hints: ["git switch -c nome cria e troca de ramo.", "Crie o arquivo e use git add.", "O commit vai para o ramo atual (feature/login)."] }),
+    git(T, { id: "git-merge", level: 2, title: "Mesclar um ramo",
+      brief: "O ramo feature tem um commit com o arquivo extra.txt. Volte para main e mescle feature em main (git merge).",
+      setup: [...INIT, "git switch -c feature", "echo 'extra' > extra.txt", "git add extra.txt", "git commit -m 'extra'", "git switch main"],
+      checks: [{ kind: "current", name: "main" }, { kind: "merged", branch: "feature", into: "main" }, { kind: "fileOn", branch: "main", file: "extra.txt" }, { kind: "clean" }],
+      solution: ["git merge feature"],
+      hints: ["Você já está em main? Use git status para ver.", "git merge feature traz os commits do ramo feature.", "Depois do merge, extra.txt existe em main."] }),
+    git(T, { id: "git-desfazer", level: 2, title: "Desfazer uma alteração",
+      brief: "Você alterou README.md por engano (ainda sem git add). Descarte a alteração e volte o arquivo ao conteúdo do último commit (git restore).",
+      setup: [...INIT, "echo 'texto errado' > README.md"],
+      checks: [{ kind: "clean" }, { kind: "work", file: "README.md", text: "# App" }],
+      solution: ["git restore README.md"],
+      hints: ["git status mostra o arquivo modificado.", "git restore <arquivo> descarta as alterações do diretório de trabalho.", "Confira com git status: deve estar limpo."] }),
+    git(T, { id: "git-remoto", level: 3, title: "Remoto e push (simulado)",
+      brief: "Adicione um remoto chamado origin (qualquer URL, por exemplo https://example.com/app.git) e envie o ramo main com git push origin main. Aqui o envio é simulado e nenhuma rede é usada.",
+      setup: INIT, checks: [{ kind: "remote", name: "origin" }, { kind: "pushed", branch: "main" }],
+      solution: ["git remote add origin https://example.com/app.git", "git push origin main"],
+      hints: ["git remote add <nome> <url> registra o remoto.", "O nome convencional é origin.", "Depois: git push origin main."] }),
+  ],
+};

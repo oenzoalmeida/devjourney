@@ -1,0 +1,37 @@
+import { quiz, js, terminal } from "./_h.js";
+import { BASE_FS } from "../labs/terminal.js";
+const T = "so";
+export default {
+  id: T, order: 10, name: "Sistemas operacionais", icon: "▥",
+  summary: "Processos, escalonamento, memória virtual e a linha de comando, com terminal e simuladores.",
+  challenges: [
+    quiz(T, { id: "so-processo-thread", level: 1, title: "Processo ou thread",
+      brief: "Processos e threads são unidades de execução com isolamento diferente.", question: "Qual é a diferença principal entre processo e thread?",
+      choices: ["Threads de um mesmo processo compartilham o espaço de memória; processos têm espaços separados", "Processos compartilham memória; threads não", "Não há diferença prática", "Threads só existem em sistemas antigos"], answer: 0, why: "Cada processo tem seu próprio espaço de endereçamento. Threads do mesmo processo compartilham memória, o que facilita a comunicação, mas exige cuidado com condições de corrida.",
+      hints: ["Pense em isolamento: um navegador com várias abas em processos diferentes.", "Threads vivem dentro de um processo.", "O que threads do mesmo processo compartilham?"] }),
+    js(T, { id: "so-round-robin", level: 3, title: "Escalonamento Round Robin", fn: "ordemConclusao",
+      brief: "Escreva ordemConclusao(duracoes, quantum): duracoes é a lista de tempos de CPU de processos P0, P1, ... que chegam todos no tempo 0, nessa ordem. No Round Robin cada processo roda no máximo 'quantum' unidades por vez e, se não terminou, volta ao fim da fila. Devolva a lista dos índices dos processos na ordem em que terminam.",
+      example: "ordemConclusao([5, 2, 3], 2) → [1, 2, 0]",
+      starter: "function ordemConclusao(duracoes, quantum) {\n  const fila = duracoes.map((b, i) => ({ i, restante: b }));\n  const ordem = [];\n  return ordem;\n}",
+      solution: "function ordemConclusao(duracoes, q) {\n  const fila = duracoes.map((b, i) => ({ i, r: b })); const ordem = [];\n  while (fila.length) {\n    const p = fila.shift(); p.r -= Math.min(q, p.r);\n    if (p.r > 0) fila.push(p); else ordem.push(p.i);\n  }\n  return ordem;\n}",
+      cases: [[[[5, 2, 3], 2], [1, 2, 0]], [[[1], 3], [0]], [[[3, 3], 3], [0, 1]], [[[4, 1, 1], 1], [1, 2, 0]], [[[], 2], []]],
+      hints: ["Use uma fila de processos com o tempo restante.", "Retire o primeiro, rode min(quantum, restante) e, se sobrou, coloque no fim.", "Quando o restante chega a zero, registre o índice."] }),
+    js(T, { id: "so-paginas-fifo", level: 3, title: "Faltas de página (FIFO)", fn: "faltasFifo",
+      brief: "Escreva faltasFifo(referencias, molduras): conta as faltas de página usando a política FIFO. A memória tem 'molduras' posições; ao faltar uma página com a memória cheia, sai a página mais antiga. Toda página que não está na memória causa uma falta (inclusive as primeiras).",
+      example: "faltasFifo([1, 2, 3, 1, 4], 3) → 4",
+      starter: "function faltasFifo(referencias, molduras) {\n  return 0;\n}",
+      solution: "function faltasFifo(refs, n) {\n  const mem = []; let f = 0;\n  for (const r of refs) { if (!mem.includes(r)) { f++; if (mem.length === n) mem.shift(); mem.push(r); } }\n  return f;\n}",
+      cases: [[[[1, 2, 3, 1, 4], 3], 4], [[[1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5], 3], 9], [[[1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5], 4], 10], [[[], 3], 0], [[[7, 7, 7], 1], 1]],
+      hints: ["Guarde as páginas na memória numa lista, da mais antiga para a mais nova.", "Se a página já está na lista, é um acerto.", "Em falta com memória cheia, remova o primeiro (shift) e adicione no fim."] }),
+    terminal(T, { id: "so-terminal-estrutura", level: 1, title: "Montando pastas no terminal",
+      brief: "No terminal simulado, a partir de ~ (/home/aluno), crie as pastas site/css e site/js (mkdir -p) e o arquivo site/index.html (touch). Depois entre na pasta site (cd).",
+      fs: BASE_FS, goal: { checks: [{ kind: "dir", path: "/home/aluno/site/css" }, { kind: "dir", path: "/home/aluno/site/js" }, { kind: "exists", path: "/home/aluno/site/index.html" }, { kind: "cwd", path: "/home/aluno/site" }] },
+      solution: ["mkdir -p site/css site/js", "touch site/index.html", "cd site"],
+      hints: ["mkdir -p cria pastas aninhadas de uma vez.", "touch cria um arquivo vazio.", "cd site entra na pasta; pwd confirma onde você está."] }),
+    terminal(T, { id: "so-terminal-erros", level: 2, title: "Filtrando um log",
+      brief: "O arquivo log.txt (em ~) tem linhas INFO e ERRO. Use grep e redirecionamento para criar erros.txt contendo somente as linhas com ERRO.",
+      fs: BASE_FS, goal: { checks: [{ kind: "content", path: "/home/aluno/erros.txt", text: "ERRO disco cheio\nERRO timeout\n" }] },
+      solution: ["grep ERRO log.txt > erros.txt"],
+      hints: ["cat log.txt mostra o conteúdo.", "grep PADRÃO arquivo mostra só as linhas que contêm o padrão.", "Use > arquivo para gravar a saída em um arquivo."] }),
+  ],
+};

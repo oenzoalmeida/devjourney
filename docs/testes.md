@@ -1,0 +1,52 @@
+# Testes da 1.0: resultados reais (04/12/2026)
+
+Ambiente: Linux headless, Playwright. Chromium = Google Chrome 157.0.8103.78, Firefox 159.0, WebKit 27.2 (build WPE do Playwright, não é o Safari). Servidor de teste local que aplica os cabeçalhos do `_headers`. Todos os números abaixo vêm de execuções desta rodada.
+
+## Como rodar
+```
+node --test tests/content.test.mjs                    # conteúdo e lógica pura
+BROWSER=chromium node tests/e2e.cjs                   # 60 desafios pela interface (firefox, webkit também)
+BROWSER=chromium node tests/layout-a11y.cjs           # 6 larguras x 19 rotas + acessibilidade
+BROWSER=chromium node tests/perf.cjs                  # desempenho
+bash tests/legacy-run.sh                              # 228 verificações históricas
+```
+Variáveis: `PLAYWRIGHT_MODULE`, `CHROME_PATH`.
+
+## Resultados
+| Suíte | Resultado |
+|---|---|
+| Conteúdo e lógica (node:test) | 7 de 7: estrutura dos 60 desafios, soluções JS, terminal, Git e validador de SQL |
+| E2E dos 60 desafios (soluções de referência pela UI, interpretadores reais) | Chromium 68/68, Firefox 68/68, WebKit 68/68 em 3 execuções seguidas cada, 1900 XP, persistência após recarga, preview isolado, zero erro de console |
+| Layout e acessibilidade (320, 375, 768, 1024, 1366, 1920 px, 19 rotas) | 694/694 em Chromium, Firefox e WebKit |
+| Históricas v0.7 (Chrome 157) | 228/228, ver `docs/testes-historicos.md` |
+
+O que a matriz de layout verifica: sem rolagem horizontal, todo controle com nome acessível, um `h1` por tela, `lang`, `main`, `nav` rotulado, alvos de toque com pelo menos 32 px, imagens com `alt`, link "pular" como primeiro Tab, armadilha do editor com saída por Esc e Tab, foco visível, tema claro e movimento reduzido, contraste (texto 7:1 ou mais; texto secundário 4,5:1 ou mais, nos dois temas).
+
+## Desempenho (Chromium / Firefox / WebKit)
+| Medida | Chromium | Firefox | WebKit |
+|---|---|---|---|
+| Home pronta (carga local) | 227 ms | 414 ms | 361 ms |
+| Bytes da home | 193 KB | 193 KB | 194 KB |
+| Pedidos ao vendor na home | 0 | 0 | 0 |
+| Primeira execução de Python (carrega Pyodide) | 1,8 s | 1,6 s | 1,8 s |
+| Segunda execução de Python | 70 ms | 63 ms | 34 ms |
+| JavaScript | 73 ms | 107 ms | 57 ms |
+| SQL (primeira) | 99 ms | 130 ms | 113 ms |
+Transferência total do vendor numa sessão com Python e SQL: 12,6 MB. Medições em localhost sem latência de rede.
+
+## Falhas encontradas e corrigidas nesta rodada
+1. Identificador duplicado entre `common.js` e os workers travava todo desafio JS (achado pelo E2E).
+2. Preview HTML: a CSP herdada por `srcdoc` bloqueava `<style>` do aluno; passou a usar `preview.html` com CSP própria.
+3. Violações de CSP no console ao corrigir HTML com `style`: grader passou a ler os estilos sem inserir no documento.
+4. Rolagem horizontal a 320 px no painel: tabela agora rola dentro do próprio contêiner.
+5. Troca de tela destruía o interpretador Python carregado e, no WebKit, isso gerava travamentos intermitentes; agora só executores ocupados são cancelados.
+6. Corrida no próprio teste E2E (lia o título da tela anterior) aparecia no WebKit; o teste agora espera o título certo.
+
+## Limitações
+- WebKit aqui é o build Playwright (WPE), não o Safari do macOS ou do iOS. Safari real não foi testado.
+- Sem dispositivos físicos; viewports são emulados.
+- Contraste medido em texto principal e secundário de uma tela, não em todos os componentes; não houve auditoria com leitor de tela real.
+- Desempenho medido em localhost; em rede real, o primeiro carregamento do Python (cerca de 11 MB) depende da conexão.
+- Isolamento de execução não foi provado só com estes testes (ver `docs/seguranca.md`).
+- Os testes de visualizadores, terminal, Git e simulações cobrem navegação e ausência de erros; a correção dos algoritmos é coberta pelo `node:test` apenas para terminal, Git e conteúdo. Testes de propriedade dos geradores de ordenação e busca ainda não foram escritos.
+- Não houve teste de PWA offline com o service worker registrado.
