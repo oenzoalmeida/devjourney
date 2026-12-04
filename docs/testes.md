@@ -8,6 +8,8 @@ node --test tests/content.test.mjs                    # conteúdo e lógica pura
 BROWSER=chromium node tests/e2e.cjs                   # 60 desafios pela interface (firefox, webkit também)
 BROWSER=chromium node tests/layout-a11y.cjs           # 6 larguras x 19 rotas + acessibilidade
 BROWSER=chromium node tests/perf.cjs                  # desempenho
+BROWSER=chromium node tests/offline.cjs               # PWA offline
+node --test tests/algos.property.test.mjs             # propriedades dos algoritmos
 bash tests/legacy-run.sh                              # 228 verificações históricas
 ```
 Variáveis: `PLAYWRIGHT_MODULE`, `CHROME_PATH`.
@@ -16,6 +18,8 @@ Variáveis: `PLAYWRIGHT_MODULE`, `CHROME_PATH`.
 | Suíte | Resultado |
 |---|---|
 | Conteúdo e lógica (node:test) | 7 de 7: estrutura dos 60 desafios, soluções JS, terminal, Git e validador de SQL |
+| Propriedades dos algoritmos (node:test, `tests/algos.property.test.mjs`, semente fixa) | 5 de 5: 5 ordenações x 500 vetores (resultado ordenado e permutação), buscas linear e binária x 500, BST x 300, Dijkstra contra Bellman-Ford em 200 grafos, BFS e DFS |
+| PWA offline (`tests/offline.cjs`) | Chromium, Firefox e WebKit 3/3: service worker ativo, telas já visitadas recarregam sem rede |
 | E2E dos 60 desafios (soluções de referência pela UI, interpretadores reais) | Chromium 68/68, Firefox 68/68, WebKit 68/68 em 3 execuções seguidas cada, 1900 XP, persistência após recarga, preview isolado, zero erro de console |
 | Layout e acessibilidade (320, 375, 768, 1024, 1366, 1920 px, 19 rotas) | 694/694 em Chromium, Firefox e WebKit |
 | Históricas v0.7 (Chrome 157) | 228/228, ver `docs/testes-historicos.md` |
@@ -48,5 +52,5 @@ Transferência total do vendor numa sessão com Python e SQL: 12,6 MB. Mediçõe
 - Contraste medido em texto principal e secundário de uma tela, não em todos os componentes; não houve auditoria com leitor de tela real.
 - Desempenho medido em localhost; em rede real, o primeiro carregamento do Python (cerca de 11 MB) depende da conexão.
 - Isolamento de execução não foi provado só com estes testes (ver `docs/seguranca.md`).
-- Os testes de visualizadores, terminal, Git e simulações cobrem navegação e ausência de erros; a correção dos algoritmos é coberta pelo `node:test` apenas para terminal, Git e conteúdo. Testes de propriedade dos geradores de ordenação e busca ainda não foram escritos.
-- Não houve teste de PWA offline com o service worker registrado.
+- Os testes de visualizadores, terminal, Git e simulações cobrem navegação e ausência de erros; a correção dos algoritmos (ordenação, busca, BST, grafos) tem testes de propriedade em `tests/algos.property.test.mjs`; a renderização dos visualizadores segue coberta só por navegação e ausência de erros.
+- O teste offline cobre telas já visitadas com o service worker registrado. Telas nunca abertas e os runtimes de Python e SQL só ficam offline depois de carregados uma vez; não há pré-cache completo.
