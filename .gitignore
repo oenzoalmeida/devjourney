@@ -20,3 +20,5 @@ test-evidence/
 audit-evidence/
 selfhost-evidence/
 __pycache__/
+vendor/*
+!vendor/README.md
