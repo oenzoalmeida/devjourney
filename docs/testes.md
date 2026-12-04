@@ -10,7 +10,9 @@ BROWSER=chromium node tests/layout-a11y.cjs           # 6 larguras x 19 rotas + 
 BROWSER=chromium node tests/perf.cjs                  # desempenho
 BROWSER=chromium node tests/offline.cjs               # PWA offline
 node --test tests/algos.property.test.mjs             # propriedades dos algoritmos
-bash tests/legacy-run.sh                              # 228 verificações históricas
+BROWSER=chromium node tests/security.cjs             # segurança com servidor isca
+bash scripts/build-pages.sh && DJ_ROOT=dist node tests/e2e.cjs   # build de publicação
+bash tests/legacy-run.sh                              # 228 verificações históricas (saída completa em docs/evidencias/historicas)
 ```
 Variáveis: `PLAYWRIGHT_MODULE`, `CHROME_PATH`.
 
@@ -19,10 +21,12 @@ Variáveis: `PLAYWRIGHT_MODULE`, `CHROME_PATH`.
 |---|---|
 | Conteúdo e lógica (node:test) | 7 de 7: estrutura dos 60 desafios, soluções JS, terminal, Git e validador de SQL |
 | Propriedades dos algoritmos (node:test, `tests/algos.property.test.mjs`, semente fixa) | 5 de 5: 5 ordenações x 500 vetores (resultado ordenado e permutação), buscas linear e binária x 500, BST x 300, Dijkstra contra Bellman-Ford em 200 grafos, BFS e DFS |
-| PWA offline (`tests/offline.cjs`) | Chromium, Firefox e WebKit 3/3: service worker ativo, telas já visitadas recarregam sem rede |
+| PWA offline (`tests/offline.cjs`) | Chromium, Firefox e WebKit 6/6: service worker ativo, telas visitadas e três telas nunca abertas (viz, lab, conquistas) abrem sem rede |
+| Segurança (`tests/security.cjs`) | Chromium, Firefox e WebKit 23/23, zero requisições vazadas, com controle positivo |
+| E2E sobre `dist/` (`DJ_ROOT=dist`) | Chromium, Firefox e WebKit 68/68: o que será publicado passa nos mesmos testes |
 | E2E dos 60 desafios (soluções de referência pela UI, interpretadores reais) | Chromium 68/68, Firefox 68/68, WebKit 68/68 em 3 execuções seguidas cada, 1900 XP, persistência após recarga, preview isolado, zero erro de console |
 | Layout e acessibilidade (320, 375, 768, 1024, 1366, 1920 px, 19 rotas) | 694/694 em Chromium, Firefox e WebKit |
-| Históricas v0.7 (Chrome 157) | 228/228, ver `docs/testes-historicos.md` |
+| Históricas v0.7 (Chrome 157) | 228/228 = 93+23+20+42+50, saída completa em `docs/evidencias/historicas`, ver `docs/testes-historicos.md` |
 
 O que a matriz de layout verifica: sem rolagem horizontal, todo controle com nome acessível, um `h1` por tela, `lang`, `main`, `nav` rotulado, alvos de toque com pelo menos 32 px, imagens com `alt`, link "pular" como primeiro Tab, armadilha do editor com saída por Esc e Tab, foco visível, tema claro e movimento reduzido, contraste (texto 7:1 ou mais; texto secundário 4,5:1 ou mais, nos dois temas).
 
@@ -53,4 +57,7 @@ Transferência total do vendor numa sessão com Python e SQL: 12,6 MB. Mediçõe
 - Desempenho medido em localhost; em rede real, o primeiro carregamento do Python (cerca de 11 MB) depende da conexão.
 - Isolamento de execução não foi provado só com estes testes (ver `docs/seguranca.md`).
 - Os testes de visualizadores, terminal, Git e simulações cobrem navegação e ausência de erros; a correção dos algoritmos (ordenação, busca, BST, grafos) tem testes de propriedade em `tests/algos.property.test.mjs`; a renderização dos visualizadores segue coberta só por navegação e ausência de erros.
-- O teste offline cobre telas já visitadas com o service worker registrado. Telas nunca abertas e os runtimes de Python e SQL só ficam offline depois de carregados uma vez; não há pré-cache completo.
+- Offline: o shell é pré-cacheado por inteiro; os runtimes de Python e SQL só ficam offline depois de carregados uma vez.
+- O E2E com as soluções de referência alcança 17 das 21 conquistas; as demais dependem de uso prolongado ou de ações fora do roteiro.
+- Revisão manual dos 60 desafios: no quiz, a resposta correta tende a ser a opção mais longa (não corrigido).
+- CI no GitHub e cabeçalhos na Cloudflare real só são provados com uma execução real.

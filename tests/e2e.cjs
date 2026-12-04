@@ -7,7 +7,7 @@ const ok = (c, m) => { if (c) { pass++; } else { fail++; console.log("FALHA:", m
 (async () => {
   const { start } = await import(path.resolve(__dirname, "serve.mjs"));
   const port = 8800 + Math.floor(Math.random() * 150);
-  const srv = await start(path.resolve(__dirname, ".."), port);
+  const srv = await start(process.env.DJ_ROOT ? path.resolve(process.env.DJ_ROOT) : path.resolve(__dirname, ".."), port);
   const { TRACKS } = await import(path.resolve(__dirname, "../js/content/index.js"));
   const opts = BROWSER === "chromium" ? { executablePath: process.env.CHROME_PATH || "/usr/bin/google-chrome", args: ["--no-sandbox"] } : {};
   const b = await pw[BROWSER].launch(opts);

@@ -18,3 +18,11 @@ O aluno executa código que ele mesmo escreve, no próprio navegador. Não há s
 - `'unsafe-eval'` no worker JS é uma troca consciente, restrita àquele arquivo e sem rede.
 - Isolamento real não foi comprovado apenas com testes locais: os testes cobrem comportamento em Chromium, Firefox e WebKit, mas não são uma auditoria de sandbox. Falta revisão independente.
 - O preview mantém `allow-scripts` só para a moldura receber o conteúdo; a origem opaca e a CSP impedem execução do código do aluno, mas isso depende do comportamento de cada navegador (testado em três).
+
+## Revisão de segurança da 1.0 final (achados e correções)
+- Service worker: reescrito. Pré-cache de todo o shell, só respostas 200 do mesmo domínio entram no cache, navegação offline cai em `index.html`, qualquer outro recurso ausente retorna erro (antes devolvia HTML no lugar de script).
+- Cache do vendor: `immutable` por 1 ano removido (nomes sem versão); agora 1 dia com revalidação em segundo plano.
+- CSP dos workers só existe via `_headers`. Em host sem suporte a esse arquivo os workers ficam sem CSP; `<meta>` não vale para workers.
+- `frame-ancestors` não pode ser definido por `<meta>`; `X-Frame-Options: SAMEORIGIN` fica no `_headers`.
+- Teste novo `tests/security.cjs` (Chromium, Firefox, WebKit, 23 verificações cada): 10 tentativas de rede a partir do worker JS (fetch, XHR, WebSocket, beacon, importScripts, eval, Function, Worker, Blob worker), preview HTML hostil (script, onerror, svg, link, meta refresh, @import, url(), form, iframe, object, embed, base) e importação com `__proto__`, valores fora de faixa e ids desconhecidos. Um servidor isca em outra origem conta qualquer requisição que escape: 0 nos três navegadores, com controle positivo mostrando que o contador funciona.
+- Continua valendo: isolamento real não foi provado só com testes locais.

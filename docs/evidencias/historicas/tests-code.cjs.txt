@@ -1,0 +1,2 @@
+23 verificações do laboratório passaram.
+exit 0

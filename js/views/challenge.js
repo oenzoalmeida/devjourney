@@ -18,7 +18,7 @@ export function view(ctx, id) {
   const hintsBox = h("div", { id: "hints" });
   const real = ["js", "py", "sql", "html"].includes(c.type);
   const head = h("div", {}, h("p", {}, h("a", { href: "#/trilha/" + c.track }, "← " + track.name)),
-    h("h1", {}, c.title), h("p", { class: "row small muted" }, h("span", { class: "badge lvl" }, LEVEL_NAME[c.level]), typeName(c.type), `${c.xp} XP`, c.type === "quiz" ? null : badge(real)));
+    h("h1", {}, c.title), h("p", { class: "row small muted" }, h("span", { class: "badge lvl" }, LEVEL_NAME[c.level]), typeName(c.type), ` · ${c.xp} XP `, c.type === "quiz" ? null : badge(real)));
   function renderHints() {
     clear(hintsBox); const n = store.hintsUsed(id);
     for (let i = 0; i < n; i++) hintsBox.append(h("p", { class: "card small" }, h("strong", {}, `Dica ${i + 1}: `), c.hints[i]));

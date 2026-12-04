@@ -21,7 +21,7 @@ Pasta publicada: app (cerca de 0,4 MB) mais `vendor/` com Pyodide e sql.js (cerc
 3. Firebase Hosting: viável (19 MB, 10 GB de transferência por mês). Exige projeto Firebase; a conta é uma decisão do dono.
 
 ## Pré-requisito de publicação
-`vendor/` não está no Git. O deploy precisa rodar `python3 prepare_vendor.py` (ou copiar a pasta preparada) antes de publicar. Essa etapa fica para depois da auditoria independente: nada será publicado antes disso.
+O pacote de runtimes `vendor/4-devjourney-runtimes.zip` (cerca de 5,8 MB, SHA-256 fixado em `prepare_vendor.py`) está versionado no Git. Os arquivos expandidos (`vendor/*.js`, `*.wasm` etc.) são ignorados pelo Git e gerados por `python3 prepare_vendor.py`. O build de publicação (`bash scripts/build-pages.sh`) faz isso sozinho. Passo a passo e rollback: `docs/cloudflare-pages.md`. Nada será publicado antes da aprovação definitiva.
 
 ## Não verificado
 - Comportamento de `Content-Type` do `.wasm` na Cloudflare e a aplicação real dos cabeçalhos: só serão confirmados num deploy, que ainda não foi feito. Os cabeçalhos foram testados apenas em um servidor local que imita o `_headers`.

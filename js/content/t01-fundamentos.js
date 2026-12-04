@@ -29,7 +29,7 @@ export default {
       choices: ["10", "6", "4", "2"], answer: 1, why: "Só os pares entram na soma: 2 + 4 = 6. Os valores 1 e 3 são ignorados pela condição.",
       hints: ["Liste os valores de i: 1, 2, 3, 4.", "Quais deles passam na condição 'é par'?", "Some apenas os que passam."] }),
     js(T, { id: "fund-maior", level: 2, title: "O maior número", fn: "maiorNumero",
-      brief: "Escreva maiorNumero(lista): devolve o maior número do array. Se a lista estiver vazia, devolve null. Resolva com um laço, sem Math.max.",
+      brief: "Escreva maiorNumero(lista): devolve o maior número do array. Se a lista estiver vazia, devolve null. Resolva com um laço, sem Math.max (o teste não bloqueia Math.max; a regra é para você praticar o laço).",
       example: "maiorNumero([3, 9, 2]) → 9\nmaiorNumero([]) → null",
       starter: "function maiorNumero(lista) {\n  return undefined;\n}",
       solution: "function maiorNumero(lista) {\n  if (lista.length === 0) return null;\n  let maior = lista[0];\n  for (const n of lista) if (n > maior) maior = n;\n  return maior;\n}",

@@ -12,7 +12,7 @@ export default {
       cases: [[[[1, 3, 5, 7], 5], 2], [[[1, 3, 5, 7], 1], 0], [[[1, 3, 5, 7], 7], 3], [[[1, 3, 5, 7], 4], -1], [[[], 1], -1], [[[9], 9], 0]],
       hints: ["Mantenha dois limites: início e fim.", "Compare com o elemento do meio e mova um dos limites.", "Repita enquanto inicio <= fim."] }),
     js(T, { id: "alg-ordenar", level: 2, title: "Ordenar sem sort()", fn: "ordenar",
-      brief: "Escreva ordenar(lista): devolve uma NOVA lista em ordem crescente, sem usar Array.prototype.sort. Não altere a lista original. Pode usar bubble, selection ou insertion sort.",
+      brief: "Escreva ordenar(lista): devolve uma NOVA lista em ordem crescente, sem usar Array.prototype.sort (o teste não bloqueia o sort; a regra é para você praticar um algoritmo). Não altere a lista original. Pode usar bubble, selection ou insertion sort.",
       example: "ordenar([3, 1, 2]) → [1, 2, 3]",
       starter: "function ordenar(lista) {\n  const copia = lista.slice();\n  return copia;\n}",
       solution: "function ordenar(lista) {\n  const a = lista.slice();\n  for (let i = 1; i < a.length; i++) {\n    const x = a[i]; let j = i - 1;\n    while (j >= 0 && a[j] > x) { a[j + 1] = a[j]; j--; }\n    a[j + 1] = x;\n  }\n  return a;\n}",
