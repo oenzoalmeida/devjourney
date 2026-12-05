@@ -28,6 +28,7 @@ Variáveis: `PLAYWRIGHT_MODULE`, `CHROME_PATH`.
 | E2E dos 60 desafios (soluções de referência pela UI, interpretadores reais) | Chromium 68/68, Firefox 68/68, WebKit 68/68 em 3 execuções seguidas cada, 1900 XP, persistência após recarga, preview isolado, zero erro de console |
 | Layout e acessibilidade (320, 375, 768, 1024, 1366, 1920 px, 19 rotas) | 694/694 em Chromium, Firefox e WebKit |
 | Históricas v0.7 (Chrome 157) | 228/228 = 93+23+20+42+50, saída completa em `docs/evidencias/historicas`, ver `docs/testes-historicos.md` |
+| Deploy publicado (`scripts/verify-deploy.sh` contra a instância na Netlify) | 17/17: status 200, `application/wasm`, CSP dos workers, `nosniff`, COOP, cache |
 
 O que a matriz de layout verifica: sem rolagem horizontal, todo controle com nome acessível, um `h1` por tela, `lang`, `main`, `nav` rotulado, alvos de toque com pelo menos 32 px, imagens com `alt`, link "pular" como primeiro Tab, armadilha do editor com saída por Esc e Tab, foco visível, tema claro e movimento reduzido, contraste (texto 7:1 ou mais; texto secundário 4,5:1 ou mais, nos dois temas).
 
@@ -60,4 +61,4 @@ Transferência total do vendor numa sessão com Python e SQL: 12,6 MB. Mediçõe
 - Os testes de visualizadores, terminal, Git e simulações cobrem navegação e ausência de erros; a correção dos algoritmos (ordenação, busca, BST, grafos) tem testes de propriedade em `tests/algos.property.test.mjs`; a renderização dos visualizadores segue coberta só por navegação e ausência de erros.
 - Offline: o shell é pré-cacheado por inteiro; os runtimes de Python e SQL só ficam offline depois de carregados uma vez.
 - O E2E com as soluções de referência alcança 17 das 21 conquistas; as 4 restantes (3 dias de estudo, 3 simulações, 3 visualizadores e missão clássica) são validadas individualmente em tests/achievements.test.mjs.
-- CI no GitHub e cabeçalhos na Cloudflare real só são provados com uma execução real.
+- CI no GitHub já executada no merge da 1.0 e cabeçalhos verificados na hospedagem real (Netlify, 17/17). Safari real e dispositivos físicos seguem sem teste.

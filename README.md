@@ -1,6 +1,10 @@
 # DevJourney 1.0
 
-Plataforma educacional interativa de programação e Ciência da Computação. 12 trilhas, 60 desafios com correção automática, laboratórios e visualizadores. Estática, gratuita, sem conta, sem servidor e sem enviar seu código a lugar nenhum.
+Plataforma educacional interativa de programação e Ciência da Computação. 12 trilhas, 60 desafios com correção automática, laboratórios e visualizadores. Estática, sem conta, sem servidor e sem enviar seu código a lugar nenhum.
+
+Aplicação publicada: https://devjourney-app.netlify.app/
+
+![Tela inicial do DevJourney](docs/screenshots/home-desktop.png)
 
 ## Trilhas
 Fundamentos, HTML e CSS, JavaScript, Python, SQL, Algoritmos, Estruturas de dados, Git, Redes, Sistemas operacionais, Segurança, Engenharia de software.
@@ -20,15 +24,21 @@ Os runtimes vêm do pacote `vendor/4-devjourney-runtimes.zip` (versionado, SHA-2
 ## Progresso
 XP, níveis, 21 conquistas, dicas graduais, histórico de tentativas, autosave, exportar e importar JSON. O progresso das versões anteriores (v0.5 a v0.7) é migrado sem apagar os dados antigos.
 
+## Capturas de tela
+| Inicial no celular | Desafio de JavaScript | Laboratório de Python |
+| --- | --- | --- |
+| ![Inicial no celular](docs/screenshots/home-mobile.png) | ![Desafio de JavaScript](docs/screenshots/desafio-javascript.png) | ![Laboratório de Python](docs/screenshots/lab-python.png) |
+
 ## Documentação
-- `docs/auditoria-inicial.md` estado da v0.7, PR #3 e main
 - `docs/arquitetura.md` decisões (TS/React/Vite avaliados)
 - `docs/seguranca.md` controles e limites
 - `docs/testes.md` e `docs/testes-historicos.md` resultados reais
-- `docs/hospedagem.md` Cloudflare Pages, Vercel, Firebase
-- `docs/cloudflare-pages.md` publicação reproduzível (build, cabeçalhos, cache, rollback)
+- `docs/auditoria-inicial.md` estado da v0.7 e decisões de reaproveitamento
+- `docs/publicacao.md` publicação reproduzível (build, cabeçalhos, cache, verificação, rollback)
+- `docs/hospedagem.md` hospedagem atual e requisitos técnicos
 
 ## Testes e CI
 A CI (`.github/workflows/ci.yml`, somente leitura) roda em cada push e PR: conteúdo, propriedades, E2E dos 60 desafios, layout e acessibilidade, offline e as 228 verificações históricas. Firefox e WebKit sob demanda. Resultados em `docs/testes.md`.
 
-A versão anterior está em `legacy/v0.7/` e na branch de preservação `preserve/devjourney-v0.7-dc5b5cd`.
+## Licença
+Código do projeto sob a licença MIT (`LICENSE`). Os interpretadores em `vendor/` mantêm as licenças próprias documentadas em `vendor/README.md`.

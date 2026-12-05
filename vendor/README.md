@@ -43,12 +43,12 @@ Preservar esses avisos e a indicação de fonte em qualquer distribuição. Esta
 
 Os binários e avisos são versionados no arquivo `*devjourney-runtimes.zip` nesta pasta, com SHA-256 fixado em `prepare_vendor.py`. Rode `python3 prepare_vendor.py` na raiz para extrair e verificar os arquivos, sem conexão com a internet. No Windows use `py prepare_vendor.py`. O servidor `preview.py` faz isso automaticamente. A prévia distribuída já traz os arquivos expandidos e o arquivo compactado.
 
-Para hospedagem estática futura, publique somente depois do preparo e mantenha o diretório `vendor/` expandido. Um servidor estritamente estático não extrai ZIP por conta própria. Essa etapa é de preparo local, não uma dependência operacional nem um backend.
+Para hospedagem estática, publique somente depois do preparo e mantenha o diretório `vendor/` expandido. Um servidor estritamente estático não extrai ZIP por conta própria. Essa etapa é de preparo local, não uma dependência operacional nem um backend.
 
 ## Hospedagem estática e segurança
 
 Servir os arquivos com HTTP(S), MIME `.wasm` como `application/wasm`, JS como JavaScript, ZIP como ZIP e JSON como JSON. Manter nomes e caminhos relativos. Não há necessidade de backend. Não usar `file://`. Upstream: https://pyodide.org/en/0.29.3/usage/downloading-and-deploying.html .
 
-`preview.py` aplica CSP ao documento e ao Worker: rede limitada à própria origem, scripts locais e compilação WebAssembly. Uma hospedagem futura deve configurar os cabeçalhos HTTP equivalentes; o arquivo Python não configura cabeçalhos de outros serviços. Testado em Chromium no servidor de prévia e em servidor estático simples, ambos sem acesso externo.
+`preview.py` aplica CSP ao documento e ao Worker: rede limitada à própria origem, scripts locais e compilação WebAssembly. A hospedagem deve configurar os cabeçalhos HTTP equivalentes; o arquivo Python não configura cabeçalhos de outros serviços. Testado em Chromium no servidor de prévia e em servidor estático simples, ambos sem acesso externo.
 
 O Worker não é uma sandbox completa. Ele não acessa o DOM diretamente, mas código Python pode usar a ponte JavaScript e APIs do Worker. CSP reduz destinos de rede na prévia, não bloqueia todas as ações na própria origem. Não hospedar junto de sessões autenticadas, APIs privadas ou segredos. Não aceitar programas desconhecidos. Limite de 12 mil caracteres, 45 s para carregar e 3 s para executar; Worker encerrado após conclusão, erro, cancelamento ou timeout. Não há teto rígido de memória, defesa contra toda forma de esgotamento de recursos ou garantia contra falhas do motor WebAssembly. Self-host não torna uma versão antiga atual.
