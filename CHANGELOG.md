@@ -17,5 +17,12 @@ Primeira versão oficial. Reescrita da v0.7 como aplicativo estático, sem servi
 - Sem contas, sem telemetria e sem envio de código ou dados para servidores
 
 ### Qualidade
-- CI gratuita no GitHub Actions, somente leitura, ações fixadas por SHA
+- CI no GitHub Actions, somente leitura, ações fixadas por SHA
 - Suítes: 24 testes unitários (conteúdo, quizzes, conquistas, propriedades), E2E 68, layout e acessibilidade 694, offline 6, segurança 23 (Chromium, Firefox e WebKit) e 228 verificações históricas da v0.7
+
+## 1.0.1 (2026-12-04)
+Revisão de apresentação, sem mudança de funcionalidades.
+- Licença MIT adicionada (LICENSE); avisos dos interpretadores em vendor/ mantidos
+- Documentação de publicação atualizada para a hospedagem real (docs/publicacao.md, docs/hospedagem.md)
+- Capturas reais da aplicação no README
+- Meta description revisada e documentos internos das versões 0.5 a 0.7 removidos da raiz (conteúdo preservado no histórico Git)
