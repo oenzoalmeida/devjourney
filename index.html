@@ -6,16 +6,16 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; manifest-src 'self'">
 <meta name="color-scheme" content="dark light">
 <meta name="description" content="DevJourney: plataforma educacional interativa de programação e Ciência da Computação, estática e offline.">
-<title>DevJourney 1.0</title>
+<title>DevJourney</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/favicon.ico" sizes="64x64">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/app.css?v=1.1.4">
 </head>
 <body>
 <a class="skip" href="#app">Pular para o conteúdo</a>
 <header class="top">
-  <a class="brand" href="#/" aria-label="DevJourney, página inicial"><img class="logo" src="icons/icon.svg" alt="" width="40" height="40"><span class="brand-copy"><strong>DevJourney</strong><small>Aprenda programando</small></span><span class="ver">1.0</span></a>
+  <a class="brand" href="#/" aria-label="DevJourney, página inicial"><img class="logo" src="icons/icon.svg?v=1.1.4" alt="" width="40" height="40"><span class="brand-copy"><strong>DevJourney</strong><small>Aprenda programando</small></span></a>
   <button id="menubtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav" aria-label="Principal"></nav>
   <a id="xpchip" class="chip" href="#/painel" aria-label="Seu progresso"></a>
@@ -23,7 +23,7 @@
 <div id="notice" class="notice" role="status" hidden></div>
 <main id="app" tabindex="-1"><p class="loading">Carregando...</p></main>
 <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
-<footer class="foot"><p>DevJourney 1.0 · tudo roda no seu navegador, sem conta, sem servidor e sem enviar seu código a lugar nenhum. Distintivos <span class="badge real">EXECUÇÃO REAL</span> e <span class="badge sim">SIMULAÇÃO</span> mostram o que cada laboratório faz de verdade.</p></footer>
+<footer class="foot"><p>DevJourney · tudo roda no seu navegador, sem conta, sem servidor e sem enviar seu código a lugar nenhum. Distintivos <span class="badge real">EXECUÇÃO REAL</span> e <span class="badge sim">SIMULAÇÃO</span> mostram o que cada laboratório faz de verdade.</p></footer>
 <noscript><p class="notice">O DevJourney precisa de JavaScript para funcionar.</p></noscript>
 <script type="module" src="js/main.js"></script>
 </body>
