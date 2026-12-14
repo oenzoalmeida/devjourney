@@ -65,3 +65,7 @@ details{margin:.6rem 0}summary{cursor:pointer;min-height:36px}
 
 /* Identidade DevJourney: terminal */
 .brand .logo{display:block;width:2.5rem;height:2.5rem;border-radius:9px;background:#101319;flex:none}.brand-copy{display:flex;flex-direction:column;line-height:1.2}.brand-copy small{font-size:.65rem;color:var(--muted);white-space:nowrap}
+
+/* Brand lockup: independent lines and consistent spacing. */
+.top .brand{gap:.75rem;flex-shrink:0;align-items:center}.top .brand .logo{width:2.75rem;height:2.75rem;object-fit:contain;padding:0}.top .brand-copy{display:flex;flex-direction:column;align-items:flex-start;gap:.2rem;line-height:1.2}.top .brand-copy strong{display:block;font-size:1.05rem;line-height:1.15}.top .brand-copy small{display:block;font-size:.72rem;line-height:1.25;font-weight:400;color:var(--muted)}
+@media(max-width:520px){.top .brand{gap:.6rem}.top .brand .logo{width:2.5rem;height:2.5rem}}
