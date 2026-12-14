@@ -62,3 +62,6 @@ details{margin:.6rem 0}summary{cursor:pointer;min-height:36px}
 .tablewrap{overflow-x:auto;max-width:100%}
 
 .homemid{margin:1.2rem 0}
+
+/* Identidade DevJourney: terminal */
+.brand .logo{display:block;width:2.5rem;height:2.5rem;border-radius:9px;background:#101319;flex:none}.brand-copy{display:flex;flex-direction:column;line-height:1.2}.brand-copy small{font-size:.65rem;color:var(--muted);white-space:nowrap}

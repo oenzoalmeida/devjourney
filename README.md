@@ -1,5 +1,10 @@
 # DevJourney 1.0
 
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="icons/logo-light.svg">
+  <img src="icons/logo-dark.svg" alt="DevJourney, Aprenda programando" width="480">
+</picture>
+
 Plataforma educacional interativa de programação e Ciência da Computação. 12 trilhas, 60 desafios com correção automática, laboratórios e visualizadores. Estática, sem conta, sem servidor e sem enviar seu código a lugar nenhum.
 
 Aplicação publicada: https://devjourney-app.netlify.app/
