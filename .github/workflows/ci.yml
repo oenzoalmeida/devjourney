@@ -28,7 +28,7 @@ jobs:
         run: npm install --prefix "$RUNNER_TEMP/pw" playwright-core@1.65.1 --ignore-scripts --no-audit --no-fund
       - name: Conteúdo, propriedades dos algoritmos e build de publicação
         run: |
-          node --test tests/content.test.mjs tests/algos.property.test.mjs
+          node --test tests/content.test.mjs tests/algos.property.test.mjs tests/sw-cache.test.mjs
           bash scripts/build-pages.sh
       - name: E2E dos 60 desafios, layout, acessibilidade e offline (Chrome do runner)
         env:
